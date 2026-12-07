@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" data-gemini-color-scheme-managed="" style="color-scheme: light dark;"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>👆 異手同指 That's Totally You — 團契破冰遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <script defer="" src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  
+  <style>
+    :root {
+      --bg-page: #F08CAE;
+      --bg-hero: #F3C242;
+      --bg-surface: #FFFFFF;
+      --bg-info: #1EA1E8;
+      --bg-alert: #EA6A00;
+      --bg-success: #5CB346;
+      --bg-footer: #916E57;
+      --accent-primary: #E63E7A;
+      --accent-secondary: #0D74B8;
+      --text-primary: #4A3222;
+      --text-muted: #7A5C48;
+      --text-on-accent: #FFFFFF;
+      --radius-card: 28px;
+      --radius-btn: 9999px;
+      --shadow-card: 0 8px 20px rgba(74, 50, 34, 0.12);
+      --font-display: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+      --font-body: 'Noto Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2px, transparent 2px);
+      background-size: 26px 26px;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Navigation Bar (Z-Index: 150) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      background: rgba(240, 140, 174, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px dashed rgba(255, 255, 255, 0.85);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 rgba(74, 50, 34, 0.25);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-badge {
+      background: var(--bg-hero);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: var(--radius-btn);
+      border: 2px solid #FFFFFF;
+      text-shadow: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-btn);
+      border: 2.5px solid transparent;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      user-select: none;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(2px) scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+    .btn-pill-white {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 3px 0 rgba(74, 50, 34, 0.15);
+    }
+    .btn-pill-white:hover:not(:disabled) { transform: translateY(-1px); }
+
+    .btn-host {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-dev {
+      background: var(--bg-hero);
+      color: var(--text-primary);
+      border-color: #FFFFFF;
+      box-shadow: 0 3px 0 rgba(74, 50, 34, 0.2);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      border-color: #FFFFFF;
+      box-shadow: 0 5px 0 rgba(74, 50, 34, 0.22);
+      font-size: 1.08rem;
+      padding: 12px 26px;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 5px 0 rgba(74, 50, 34, 0.2);
+    }
+
+    .btn-success {
+      background: var(--bg-success);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 5px 0 rgba(74, 50, 34, 0.2);
+    }
+
+    .btn-alert {
+      background: var(--bg-alert);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(74, 50, 34, 0.2);
+    }
+
+    .btn-yellow {
+      background: var(--bg-hero);
+      color: var(--text-primary);
+      border-color: #FFFFFF;
+      box-shadow: 0 5px 0 rgba(74, 50, 34, 0.2);
+    }
+
+    .btn-sm { min-height: 44px; padding: 8px 14px; font-size: 0.88rem; }
+
+    /* Main Stage Container */
+    .stage-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .dashed-divider {
+      border: 0;
+      border-top: 6px dashed rgba(255, 255, 255, 0.85);
+      margin: 22px 0;
+    }
+
+    .pill-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-hero);
+      color: var(--text-primary);
+      border: 3px solid #FFFFFF;
+      border-radius: var(--radius-btn);
+      padding: 6px 20px;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .card-hero {
+      background: var(--bg-hero);
+      border: 4px solid #FFFFFF;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 600;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: var(--radius-btn);
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast-bar.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
+    /* Landing Grid */
+    .landing-hero-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      margin: 10px 0 8px;
+      line-height: 1.15;
+    }
+    .landing-sub {
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      max-width: 660px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+    .landing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .mode-entry-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+    .mode-entry-card h3 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+    .mode-entry-card p { margin: 0; color: var(--text-muted); line-height: 1.5; font-size: 0.95rem; }
+
+    /* Lobby Layout */
+    .lobby-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .lobby-grid { grid-template-columns: 1fr; }
+    }
+
+    .room-pin-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-hero);
+      border: 4px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 10px 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .room-pin-code {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--accent-primary);
+    }
+
+    .roster-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF6F9;
+      border: 2px solid #F08CAE;
+      border-radius: var(--radius-btn);
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .player-chip.offline-tag { background: #FFFBEB; border-color: var(--bg-hero); }
+    .player-chip .dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--bg-success);
+    }
+    .player-chip .dot.off { background: #B8A598; }
+    .chip-del {
+      background: transparent; border: none; color: var(--accent-primary);
+      font-weight: 900; cursor: pointer; min-width: 36px; min-height: 36px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-size: 1rem;
+    }
+
+    /* Form controls */
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .input, .select, .textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 11px 14px;
+      border-radius: 16px;
+      border: 2.5px solid #E2D1C6;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      min-height: 44px;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) {
+      .seg-group { grid-template-columns: 1fr; }
+    }
+    .seg-btn {
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 2.5px solid #E7D6CB;
+      background: #FFFBF7;
+      color: var(--text-primary);
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .seg-btn.active {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+    }
+
+    /* Team Grid */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .team-card {
+      background: #FFFDFB;
+      border: 3px solid #F3C242;
+      border-radius: 22px;
+      padding: 14px 16px;
+      position: relative;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .team-card.active-team {
+      border-color: var(--accent-primary);
+      background: #FFF4F8;
+      box-shadow: 0 0 0 4px rgba(230, 62, 122, 0.2);
+    }
+    .team-card.eliminated {
+      opacity: 0.48;
+      border-color: #D2C3B8;
+      background: #F4EFEA;
+      text-decoration: line-through;
+    }
+    .team-num {
+      display: inline-block;
+      background: var(--bg-hero);
+      color: var(--text-primary);
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 2px 10px;
+      border-radius: var(--radius-btn);
+      margin-bottom: 6px;
+    }
+    .team-members { font-size: 1.05rem; font-weight: 900; margin: 4px 0; }
+    .team-stats { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+
+    /* Prompt Candidate Cards */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 18px 0;
+    }
+    @media (max-width: 720px) {
+      .prompt-grid { grid-template-columns: 1fr; }
+    }
+    .prompt-card {
+      background: #FFFFFF;
+      border: 4px solid var(--bg-hero);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .prompt-card:hover { transform: translateY(-3px); border-color: var(--accent-primary); }
+    .prompt-text {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 900;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+    .vote-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #E8F6FE;
+      color: var(--accent-secondary);
+      padding: 5px 12px;
+      border-radius: var(--radius-btn);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Hot Seat Swivel Hands Arena */
+    .arena-banner {
+      background: var(--bg-hero);
+      border: 4px solid #FFFFFF;
+      border-radius: 26px;
+      padding: 18px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .arena-question {
+      font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.38;
+      margin: 6px 0 0;
+    }
+
+    .swivel-stage {
+      display: grid;
+      grid-template-columns: 1fr minmax(260px, 340px) 1fr;
+      gap: 16px;
+      align-items: center;
+      background: #FFFFFF;
+      border-radius: 30px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow-card);
+      border: 4px solid #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 780px) {
+      .swivel-stage { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    .seat-box {
+      background: #FFF7FA;
+      border: 3px solid #F08CAE;
+      border-radius: 24px;
+      padding: 18px 14px;
+      text-align: center;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+    .seat-box.seat-b { background: #F0F9FF; border-color: var(--bg-info); }
+    .seat-box.locked { box-shadow: 0 0 0 4px rgba(92, 179, 70, 0.28); border-color: var(--bg-success); }
+    .seat-box.winner-pointed {
+      background: #FEF9C3;
+      border-color: var(--bg-hero);
+      transform: scale(1.04);
+      box-shadow: 0 0 0 6px rgba(243, 194, 66, 0.45);
+    }
+    .seat-avatar { font-size: 3rem; line-height: 1; margin-bottom: 6px; }
+    .seat-name { font-size: 1.4rem; font-weight: 900; word-break: break-word; }
+    .seat-status {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: var(--radius-btn);
+      font-weight: 800;
+      font-size: 0.9rem;
+      background: #EFE7E1;
+      color: var(--text-muted);
+    }
+    .seat-status.is-locked { background: var(--bg-success); color: #FFFFFF; }
+
+    /* SVG Swivel Hands */
+    .turntable-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .swivel-svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      overflow: visible;
+    }
+    .hand-pivot {
+      transform-box: fill-box;
+      transform-origin: center center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    /* Default hidden/ready angle: pointing upwards (0deg) */
+    .hand-a-neutral { transform: rotate(0deg); }
+    .hand-b-neutral { transform: rotate(0deg); }
+    /* Pointing LEFT (towards Player A) = -90deg; Pointing RIGHT (towards Player B) = +90deg */
+    .hand-point-left { transform: rotate(-90deg); }
+    .hand-point-right { transform: rotate(90deg); }
+
+    .countdown-pill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      border-radius: var(--radius-btn);
+      padding: 8px 24px;
+      font-size: 2rem;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(74, 50, 34, 0.35);
+      z-index: 20;
+      display: none;
+    }
+    .countdown-pill.show { display: block; animation: popIn 0.3s ease; }
+
+    .result-banner {
+      margin-top: 18px;
+      border-radius: 24px;
+      padding: 18px 22px;
+      text-align: center;
+      color: #FFFFFF;
+      font-weight: 900;
+      box-shadow: var(--shadow-card);
+      border: 4px solid #FFFFFF;
+      animation: popIn 0.35s ease;
+    }
+    .result-banner.match { background: var(--bg-success); }
+    .result-banner.mismatch { background: var(--bg-alert); animation: shake 0.45s ease; }
+    .result-banner h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+    .result-banner p { margin: 0; font-size: 1.05rem; opacity: 0.96; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    /* Mobile Player Controller */
+    .mobile-panel {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .big-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .big-choice-btn {
+      min-height: 126px;
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(74, 50, 34, 0.22);
+      transition: transform 0.14s ease;
+    }
+    .big-choice-btn.left-btn { background: var(--accent-primary); }
+    .big-choice-btn.right-btn { background: var(--bg-info); }
+    .big-choice-btn:active:not(:disabled) { transform: translateY(3px); }
+    .big-choice-btn.chosen { outline: 5px solid var(--bg-hero); transform: scale(1.03); }
+
+    .avatar-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .avatar-opt {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 2.5px solid #E5D4C9;
+      background: #FFFDFB;
+      font-size: 1.45rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-opt.selected {
+      border-color: var(--accent-primary);
+      background: #FFE5EE;
+      transform: scale(1.1);
+    }
+
+    /* Settlement Podium */
+    .podium-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .podium-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFFDFB;
+      border: 3px solid #EEDFD4;
+      border-radius: 20px;
+      padding: 14px 18px;
+      font-weight: 800;
+    }
+    .podium-row.rank-1 {
+      background: #FFF9DB;
+      border-color: var(--bg-hero);
+      font-size: 1.15rem;
+    }
+
+    /* Native <dialog> Modals (Z-Index: 500) */
+    dialog.game-dialog {
+      border: 4px solid #FFFFFF;
+      border-radius: var(--radius-card);
+      padding: 0;
+      max-width: min(680px, 94vw);
+      width: 100%;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 20px 50px rgba(74, 50, 34, 0.35);
+      z-index: 500;
+    }
+    dialog.game-dialog::backdrop {
+      background: rgba(74, 50, 34, 0.58);
+      backdrop-filter: blur(4px);
+    }
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      background: var(--bg-hero);
+      border-bottom: 3px dashed rgba(255, 255, 255, 0.9);
+    }
+    .dialog-head h3 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+    .dialog-body {
+      padding: 20px 22px;
+      max-height: 74vh;
+      overflow-y: auto;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .qr-box img, .qr-box svg {
+      border: 8px solid #FFFFFF;
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      max-width: 260px;
+      height: auto;
+    }
+
+    .prompt-list-editor {
+      max-height: 260px;
+      overflow-y: auto;
+      border: 2px solid #EFE3DA;
+      border-radius: 16px;
+      padding: 10px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .prompt-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #FFFBF8;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+    .drop-zone {
+      border: 3px dashed #F08CAE;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      background: #FFF7FA;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .drop-zone.dragover { background: #FFE4EE; border-color: var(--accent-primary); }
+
+    .notice-pill {
+      display: inline-block;
+      background: #E8F6FE;
+      color: var(--accent-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-btn);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 28px;
+      text-shadow: 0 1px 0 rgba(74, 50, 34, 0.25);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <span>👆 異手同指</span>
+      <span class="brand-badge">破冰遊戲</span>
+    </div>
+    <nav class="nav-actions" aria-label="遊戲功能列">
+      <button type="button" class="btn btn-pill-white btn-sm" id="nav-sound-btn" aria-label="切換音效">🔊 音效開</button>
+      <button type="button" class="btn btn-pill-white btn-sm" id="nav-qr-btn">📱 QR Code</button>
+      <button type="button" class="btn btn-pill-white btn-sm" id="nav-rules-btn">📖 規則</button>
+      <button type="button" class="btn btn-pill-white btn-sm" id="nav-settings-btn">⚙️ 設定/題庫</button>
+      <button type="button" class="btn btn-host btn-sm" id="nav-host-btn">🛠️ 主持後台</button>
+      
+      <button type="button" class="btn btn-pill-white btn-sm" id="nav-reset-btn">🔄 重開</button>
+    </nav>
+  </header>
+
+  <main class="stage-wrap" id="app-root">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
+
+  <!-- QR Code Dialog -->
+  <dialog class="game-dialog" id="dlg-qr">
+    <div class="dialog-head">
+      <h3>📱 掃描 QR Code 加入房間</h3>
+      <button type="button" class="btn btn-pill-white btn-sm" data-close-dialog="">✕</button>
+    </div>
+    <div class="dialog-body qr-box">
+      <div id="qr-container"></div>
+      <div id="qr-room-label" style="font-size:1.35rem;font-weight:900;"></div>
+      <div id="qr-url-text" style="font-size:0.86rem;color:var(--text-muted);word-break:break-all;"></div>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-copy-join-url">📋 複製加入連結</button>
+    </div>
+  </dialog>
+
+  <!-- Rules Dialog -->
+  <dialog class="game-dialog" id="dlg-rules">
+    <div class="dialog-head">
+      <h3>📖 《異手同指》玩法規則</h3>
+      <button type="button" class="btn btn-pill-white btn-sm" data-close-dialog="">✕</button>
+    </div>
+    <div class="dialog-body" style="line-height:1.7;">
+      <p><strong>核心目標：</strong>唔准傾計、唔准打眼色！台上兩位拍檔同時指認，只要兩隻旋轉機關手<strong>指向同一個人</strong>（一齊指左邊，或者一齊指右邊），就叫做<strong>「異手同指」</strong>過關！</p>
+      <ol>
+        <li><strong>揀題目（2 選 1）：</strong>輪到邊對上答題位，台下團友可以喺手機投票，從 2 張「邊個最有可能⋯⋯？」題目入面揀一條最刁鑽嘅俾佢哋答！主持亦可以<strong>限用一次「換一張」</strong>（換完就一定要答新抽嗰條）。</li>
+        <li><strong>秘密指認：</strong>答題位兩位喺手機各自秘密撳「指左邊」定「指右邊」（未齊人前唔會劇透）。</li>
+        <li><strong>3、2、1 揭曉：</strong>兩隻旋轉手同時轉動！
+          <ul>
+            <li>✅ <strong>達成共識（異手同指）</strong>：晉級下一輪／加默契分！</li>
+            <li>💥 <strong>冇達成共識（各指各的）</strong>：原版即時淘汰；團契版扣 1 條命或該局零分。</li>
+            <li>🔁 <strong>全員淘汰重賽</strong>：如果同一輪所有隊伍都失敗，該輪全部隊伍自動復活重賽，直到分出勝負！</li>
+          </ul>
+        </li>
+      </ol>
+      <p><strong>三種模式自由揀：</strong></p>
+      <ul>
+        <li><strong>原版雙重配對（3–12人）</strong>：每人自動同 2 位唔同拍檔組隊，一失誤即淘汰，留到最後一組勝出！</li>
+        <li><strong>團契固定拍檔（4–20人）</strong>：兩人一組，可揀「多命淘汰（1–3 條命）」或「積分制（唔淘汰、玩夠指定回合結算）」。</li>
+        <li><strong>2 人合作挑戰</strong>：共用 3 條命，目標達成 9 次異手同指即通關（可開「困難模式」只抽 1 張題目）。</li>
+      </ul>
+      <p style="font-size:0.88rem;color:var(--text-muted);">💡 主持快捷鍵：<code>Space</code> 揭曉／下一步、<code>Esc</code> 關閉視窗；單機模式盲按：左邊玩家 <code>A/D</code>、右邊玩家 <code>←/→</code>。</p>
+    </div>
+  </dialog>
+
+  <!-- Settings & Question Bank Dialog -->
+  <dialog class="game-dialog" id="dlg-settings">
+    <div class="dialog-head">
+      <h3>⚙️ 遊戲設定與題庫管理</h3>
+      <button type="button" class="btn btn-pill-white btn-sm" data-close-dialog="">✕</button>
+    </div>
+    <div class="dialog-body">
+      <h4 style="margin:0 0 10px;">📚 啟用題庫分類</h4>
+      <div class="field-row" id="pack-toggles"></div>
+
+      <hr class="dashed-divider" style="border-top-color:#F08CAE;margin:14px 0;">
+      <h4 style="margin:0 0 8px;">✏️ 新增自訂題目</h4>
+      <div class="field-row">
+        <input type="text" class="input" id="inp-new-prompt" placeholder="例如：邊個最有可能去食放題食到最後一刻？" style="flex:1;min-width:200px;">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-add-prompt">➕ 加入</button>
+      </div>
+
+      <div class="drop-zone" id="prompt-drop-zone">
+        拖放 JSON 題庫檔到呢度，或者直接按 <strong>Ctrl/Cmd + V</strong> 貼上 JSON 題庫！
+      </div>
+      <div class="field-row" style="margin-top:10px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-export-prompts">⬇️ 匯出題庫 JSON</button>
+        <button type="button" class="btn btn-pill-white btn-sm" id="btn-reset-prompts">♻️ 還原預設 75 條題目</button>
+        <span id="prompt-count-badge" style="font-weight:800;color:var(--text-muted);font-size:0.9rem;"></span>
+      </div>
+
+      <div class="prompt-list-editor" id="prompt-list-editor"></div>
+    </div>
+  </dialog>
+
+  <!-- Host Override Dialog -->
+  <dialog class="game-dialog" id="dlg-host">
+    <div class="dialog-head">
+      <h3>🛠️ 主持後台控制（Host Override）</h3>
+      <button type="button" class="btn btn-pill-white btn-sm" data-close-dialog="">✕</button>
+    </div>
+    <div class="dialog-body" id="host-panel-body"></div>
+  </dialog>
+
+  
+
+  <script>
+    // ========================================================================
+    // 1. Capture pristine HTML snapshot BEFORE init() mutates any DOM!
+    // ========================================================================
+    const INITIAL_HTML_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+    // ========================================================================
+    // 2. Config-First Contract & Default Prompt Bank
+    // ========================================================================
+    const GAME_CONFIG = {
+      ROOM_CODE_LEN: 4,
+      MIN_PLAYERS_ORIGINAL: 3,
+      MAX_PLAYERS_ORIGINAL: 12,
+      MIN_PLAYERS_FELLOWSHIP: 4,
+      MAX_PLAYERS_FELLOWSHIP: 20,
+      COOP_TARGET_MATCHES: 9,
+      COOP_DEFAULT_LIVES: 3,
+      DEFAULT_FELLOWSHIP_LIVES: 2,
+      DEFAULT_FELLOWSHIP_ROUNDS: 3,
+      POINTS_PER_MATCH: 100,
+      STREAK_BONUS_PER_LEVEL: 25,
+      WS_PING_INTERVAL_MS: 25000,
+      WS_RECONNECT_BASE_MS: 1200,
+      COUNTDOWN_STEP_MS: 650,
+      MAX_PLAYER_NAME_LEN: 14,
+      AVATARS: ["😄", "😎", "🥳", "🤩", "🦊", "🐼", "🐱", "🐶", "🐸", "🦁", "🦄", "🐧", "🧸", "🌟", "🔥", "🎯"],
+      PACK_LABELS: {
+        everyday: "😂 日常吐槽",
+        fellowship: "⛪ 團契生活",
+        wild: "🚀 腦洞大開",
+        custom: "✨ 自訂題目",
+      },
+    };
+
+    const DEFAULT_PROMPTS = [
+      { id: "e01", pack: "everyday", text: "邊個最有可能為咗免費食物而加入奇怪組織？" },
+      { id: "e02", pack: "everyday", text: "邊個唱卡拉OK最認真，好似開緊紅館演唱會？" },
+      { id: "e03", pack: "everyday", text: "邊個去旅行一定會帶漏牙刷或者差電線？" },
+      { id: "e04", pack: "everyday", text: "邊個最有可能行街行到唔記得自己泊咗車喺邊？" },
+      { id: "e05", pack: "everyday", text: "邊個最有可能撳咗鬧鐘五次都仲未起身？" },
+      { id: "e06", pack: "everyday", text: "邊個最容易喺戲院睇感人電影喊到收唔到聲？" },
+      { id: "e07", pack: "everyday", text: "邊個最有可能網購完唔記得自己買過乜？" },
+      { id: "e08", pack: "everyday", text: "邊個開派對開到一半會突然好想返屋企瞓覺？" },
+      { id: "e09", pack: "everyday", text: "邊個最有可能同陌生人傾計傾到變咗好朋友？" },
+      { id: "e10", pack: "everyday", text: "邊個睇地圖導航都可以行錯反方向？" },
+      { id: "e11", pack: "everyday", text: "邊個食自助餐最識回本、戰鬥力最高？" },
+      { id: "e12", pack: "everyday", text: "邊個最有可能手機永遠得返 5% 電？" },
+      { id: "e13", pack: "everyday", text: "邊個最容易喺餐廳望住餐牌十五分鐘都揀唔到？" },
+      { id: "e14", pack: "everyday", text: "邊個最有可能幫自己啲植物或者電器改名？" },
+      { id: "e15", pack: "everyday", text: "邊個最有可能喺咖啡店坐足成日但只係飲咗半杯？" },
+      { id: "e16", pack: "everyday", text: "邊個最容易比街邊得意貓狗吸引到行唔郁？" },
+      { id: "e17", pack: "everyday", text: "邊個最有可能煮公仔麵都會煮到燶？" },
+      { id: "e18", pack: "everyday", text: "邊個影大合照永遠係表情最浮誇嗰個？" },
+      { id: "e19", pack: "everyday", text: "邊個最有可能買咗健身會籍但一年去唔夠三次？" },
+      { id: "e20", pack: "everyday", text: "邊個喺 WhatsApp 群組最鍾意「已讀唔回」或者淨係俾個 Emoji？" },
+      { id: "e21", pack: "everyday", text: "邊個最有可能出街著錯左右兩隻唔同色嘅襪？" },
+      { id: "e22", pack: "everyday", text: "邊個最鍾意食辣但食完又滿頭大汗？" },
+      { id: "e23", pack: "everyday", text: "邊個最有可能記錯好朋友嘅生日？" },
+      { id: "e24", pack: "everyday", text: "邊個講爛笑話自己會笑得最大聲？" },
+      { id: "e25", pack: "everyday", text: "邊個最有可能去超級市場買支水，結果推咗成車零食出嚟？" },
+      { id: "e26", pack: "everyday", text: "邊個最容易喺重要場合突然忍唔住笑？" },
+      { id: "e27", pack: "everyday", text: "邊個最有可能一邊行路一邊睇電話差啲撞到燈柱？" },
+      { id: "e28", pack: "everyday", text: "邊個最鍾意囤積紙袋同外賣餐具，覺得「遲早有用」？" },
+      { id: "e29", pack: "everyday", text: "邊個最有可能睇鬼片全程遮住對眼但又話好睇？" },
+      { id: "e30", pack: "everyday", text: "邊個係最快幫朋友解決電腦或手機問題嘅 IT 救星？" },
+      { id: "f01", pack: "fellowship", text: "邊個最有可能聚會遲到但手上拎住杯珍珠奶茶？" },
+      { id: "f02", pack: "fellowship", text: "邊個最有可能喺退修營半夜偷食杯麵？" },
+      { id: "f03", pack: "fellowship", text: "邊個玩破冰遊戲最容易笑到講唔出嘢？" },
+      { id: "f04", pack: "fellowship", text: "邊個最有可能查經查到一半突然問一個勁哲學嘅問題？" },
+      { id: "f05", pack: "fellowship", text: "邊個係最快主動同新朋友傾計、破冰零尷尬嘅人？" },
+      { id: "f06", pack: "fellowship", text: "邊個最有可能帶齊紙巾、消毒搓手液同膠布出街？" },
+      { id: "f07", pack: "fellowship", text: "邊個喺聚會食飯時間最主動幫大家夾餸同斟茶？" },
+      { id: "f08", pack: "fellowship", text: "邊個最有可能記晒大家嘅飲食禁忌同唔食乜？" },
+      { id: "f09", pack: "fellowship", text: "邊個唱詩歌最容易投入到閉起雙眼高舉雙手？" },
+      { id: "f10", pack: "fellowship", text: "邊個最有可能喺小組分享講講下變咗棟篤笑？" },
+      { id: "f11", pack: "fellowship", text: "邊個最有可能做司儀或者活動主持都完全唔怯場？" },
+      { id: "f12", pack: "fellowship", text: "邊個喺退修營最容易早起睇日出？" },
+      { id: "f13", pack: "fellowship", text: "邊個最有可能喺團契影相嗰陣負責揸機兼指導 Pose？" },
+      { id: "f14", pack: "fellowship", text: "邊個最有可能記住晒上年團契去邊度燒烤同食過乜？" },
+      { id: "f15", pack: "fellowship", text: "邊個係最可靠、叫佢幫手搬嘢一定第一時間出現嘅人？" },
+      { id: "f16", pack: "fellowship", text: "邊個最有可能喺小組祈禱嗰陣講得好長好詳細？" },
+      { id: "f17", pack: "fellowship", text: "邊個玩桌遊最容易激動到企起身拍枱？" },
+      { id: "f18", pack: "fellowship", text: "邊個最有可能主動提議「陣間聚會完一齊去食糖水」？" },
+      { id: "f19", pack: "fellowship", text: "邊個最有可能每次活動都帶相機或者腳架？" },
+      { id: "f20", pack: "fellowship", text: "邊個係最快喺群組覆「+1」報名參加活動嘅人？" },
+      { id: "f21", pack: "fellowship", text: "邊個最有可能喺營會玩集體遊戲玩到最認真、想拎冠軍？" },
+      { id: "f22", pack: "fellowship", text: "邊個最有可能默默幫大家執好啲櫈同收好垃圾？" },
+      { id: "f23", pack: "fellowship", text: "邊個最有可能喺分享環節帶頭令全場氣氛溫馨起來？" },
+      { id: "f24", pack: "fellowship", text: "邊個最有可能帶一大袋零食嚟聚會請大家食？" },
+      { id: "f25", pack: "fellowship", text: "邊個最有可能去行山團契行到一半話「不如搵間茶記坐下」？" },
+      { id: "w01", pack: "wild", text: "邊個最有可能喺荒島生存到最後？" },
+      { id: "w02", pack: "wild", text: "邊個最有可能被外星人捉走，但傾計傾到同佢哋變咗朋友？" },
+      { id: "w03", pack: "wild", text: "邊個最有可能中六合彩頭獎之後第二日照常返工？" },
+      { id: "w04", pack: "wild", text: "如果穿越去古代，邊個最有可能靠現代知識做到大官？" },
+      { id: "w05", pack: "wild", text: "如果喪屍爆發，邊個會係隊伍入面嘅戰術指揮官？" },
+      { id: "w06", pack: "wild", text: "邊個最有可能唔小心撳錯掣而拯救咗世界？" },
+      { id: "w07", pack: "wild", text: "如果可以有一種超能力，邊個最有可能揀「瞬間移動」只係為咗唔使返工遲到？" },
+      { id: "w08", pack: "wild", text: "邊個最有可能參加野外求生真人騷但第一個問「有冇 Wi-Fi」？" },
+      { id: "w09", pack: "wild", text: "邊個最有可能喺十年後成為知名 YouTuber 或 Podcast 主持？" },
+      { id: "w10", pack: "wild", text: "如果世界末日只可以帶三樣嘢，邊個會帶零食多過工具？" },
+      { id: "w11", pack: "wild", text: "邊個最有可能寫一本關於自己日常搞笑經歷嘅暢銷書？" },
+      { id: "w12", pack: "wild", text: "邊個最有可能喺太空站入面最快適應無重力生活？" },
+      { id: "w13", pack: "wild", text: "邊個最有可能因為好奇而打開神秘寶箱觸發機關？" },
+      { id: "w14", pack: "wild", text: "如果開一間主題咖啡店，邊個最有可能係幕後大老闆？" },
+      { id: "w15", pack: "wild", text: "邊個最有可能喺偵探電影入面一眼睇穿誰是真兇？" },
+      { id: "w16", pack: "wild", text: "如果動物突然識講人話，邊個會第一時間搵隔離屋隻狗傾計？" },
+      { id: "w17", pack: "wild", text: "邊個最有可能喺電視問答比賽贏到一百萬獎金？" },
+      { id: "w18", pack: "wild", text: "邊個最有可能發明一樣好搞笑但又真係賣到斷市嘅產品？" },
+      { id: "w19", pack: "wild", text: "邊個最有可能喺奇幻世界入面係專職補血嘅治癒師？" },
+      { id: "w20", pack: "wild", text: "邊個最有可能誤打誤撞成為咗某個冷門比賽嘅世界冠軍？" },
+    ];
+
+    // ========================================================================
+    // 3. Safe Utilities (safeStorage, XSS escaping, Wake Lock, Web Audio SFX)
+    // ========================================================================
+    const memStorage = new Map();
+    const safeStorage = {
+      get(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (_e) {
+          return memStorage.has(key) ? memStorage.get(key) : null;
+        }
+      },
+      set(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (_e) {
+          memStorage.set(key, String(val));
+        }
+      },
+      remove(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (_e) {
+          memStorage.delete(key);
+        }
+      },
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, ms = 2800) {
+      const el = document.getElementById("toast-bar");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), ms);
+    }
+
+    // Wake Lock manager
+    let wakeLockSentinel = null;
+    async function acquireWakeLock() {
+      if (!("wakeLock" in navigator)) return;
+      try {
+        if (wakeLockSentinel && !wakeLockSentinel.released) return;
+        wakeLockSentinel = await navigator.wakeLock.request("screen");
+      } catch (_e) {
+        // Silent graceful degradation when unsupported or battery saver blocks it
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && app.mode !== "LANDING") {
+        acquireWakeLock();
+      }
+    });
+
+    // Synthesized Web Audio SFX (Zero external MP3s)
+    let audioCtx = null;
+    let soundEnabled = true;
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    function playSfx(type) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const tone = (freq, start, dur, wave = "sine", gainVal = 0.16) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now + start);
+        g.gain.setValueAtTime(gainVal, now + start);
+        g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur);
+      };
+
+      if (type === "click") tone(520, 0, 0.08, "triangle", 0.1);
+      else if (type === "lock") { tone(660, 0, 0.1, "sine", 0.14); tone(880, 0.08, 0.12, "sine", 0.14); }
+      else if (type === "tick") tone(440, 0, 0.12, "square", 0.09);
+      else if (type === "match") {
+        tone(523.25, 0, 0.14, "triangle", 0.18);
+        tone(659.25, 0.11, 0.14, "triangle", 0.18);
+        tone(783.99, 0.22, 0.18, "triangle", 0.18);
+        tone(1046.5, 0.34, 0.38, "triangle", 0.2);
+      } else if (type === "mismatch") {
+        tone(310, 0, 0.2, "sawtooth", 0.13);
+        tone(255, 0.18, 0.22, "sawtooth", 0.13);
+        tone(195, 0.38, 0.42, "sawtooth", 0.15);
+      } else if (type === "fanfare") {
+        [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+          tone(f, i * 0.12, i === 5 ? 0.55 : 0.14, "triangle", 0.18);
+        });
+      }
+    }
+
+    // ========================================================================
+    // 4. Local Offline Game Engine (Mirrors worker.js GameEngine 1:1)
+    // ========================================================================
+    function shuffleArray(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    class LocalGameEngine {
+      constructor() {
+        this.state = {
+          roomCode: "LOCAL",
+          phase: "LOBBY",
+          settings: {
+            gameMode: "original",
+            fellowshipRule: "lives",
+            fellowshipLives: GAME_CONFIG.DEFAULT_FELLOWSHIP_LIVES,
+            totalRounds: GAME_CONFIG.DEFAULT_FELLOWSHIP_ROUNDS,
+            coopTarget: GAME_CONFIG.COOP_TARGET_MATCHES,
+            coopLives: GAME_CONFIG.COOP_DEFAULT_LIVES,
+            coopHardMode: false,
+            enabledPacks: ["everyday", "fellowship", "wild"],
+          },
+          players: [
+            { id: "p1", name: "阿明", avatar: "😎", isOffline: true, connected: true },
+            { id: "p2", name: "阿欣", avatar: "🥳", isOffline: true, connected: true },
+            { id: "p3", name: "阿傑", avatar: "🦊", isOffline: true, connected: true },
+            { id: "p4", name: "阿晴", avatar: "🐼", isOffline: true, connected: true },
+          ],
+          teams: [],
+          prompts: DEFAULT_PROMPTS.map((p) => ({ ...p })),
+          usedPromptIds: [],
+          deckRecycledCount: 0,
+          roundNumber: 1,
+          currentRoundTeamIds: [],
+          turnIndex: 0,
+          replayNotice: false,
+          turn: null,
+          history: [],
+          coopOutcome: null,
+          updatedAt: Date.now(),
+        };
+      }
+
+      addPlayer(name, avatar = "😊") {
+        const clean = String(name || "").trim().slice(0, GAME_CONFIG.MAX_PLAYER_NAME_LEN);
+        if (!clean) return { ok: false, error: "請輸入團友暱稱" };
+        if (this.state.phase !== "LOBBY") return { ok: false, error: "請先返回大堂再新增玩家" };
+        const maxP = this.state.settings.gameMode === "original" ? GAME_CONFIG.MAX_PLAYERS_ORIGINAL
+          : this.state.settings.gameMode === "coop2p" ? 2 : GAME_CONFIG.MAX_PLAYERS_FELLOWSHIP;
+        if (this.state.players.length >= maxP) return { ok: false, error: `呢個模式最多支援 ${maxP} 位玩家` };
+        let finalName = clean;
+        let idx = 2;
+        while (this.state.players.some((p) => p.name.toLowerCase() === finalName.toLowerCase())) {
+          finalName = `${clean.slice(0, GAME_CONFIG.MAX_PLAYER_NAME_LEN - 2)}#${idx++}`;
+        }
+        this.state.players.push({
+          id: "lp_" + Math.random().toString(36).slice(2, 9),
+          name: finalName,
+          avatar: avatar || "😊",
+          isOffline: true,
+          connected: true,
+        });
+        return { ok: true };
+      }
+
+      removePlayer(id) {
+        if (this.state.phase !== "LOBBY") return { ok: false, error: "遊戲進行中未能移除玩家" };
+        this.state.players = this.state.players.filter((p) => p.id !== id);
+        return { ok: true };
+      }
+
+      updateSettings(patch) {
+        Object.assign(this.state.settings, patch);
+        return { ok: true };
+      }
+
+      updatePrompts(list) {
+        if (!Array.isArray(list) || list.length < 4) return { ok: false, error: "題庫最少需要 4 條題目" };
+        const cleaned = [];
+        const seen = new Set();
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
+          const text = String(typeof item === "string" ? item : item?.text || "").trim().slice(0, 140);
+          if (!text || seen.has(text)) continue;
+          seen.add(text);
+          const pack = String(typeof item === "object" && item?.pack ? item.pack : "custom").trim().slice(0, 24) || "custom";
+          const id = String(typeof item === "object" && item?.id ? item.id : "c" + (i + 1)).trim().slice(0, 32) || "c" + (i + 1);
+          cleaned.push({ id, pack, text });
+        }
+        if (cleaned.length < 4) return { ok: false, error: "有效不重複題目不足 4 條" };
+        this.state.prompts = cleaned;
+        this.state.usedPromptIds = [];
+        const availPacks = [...new Set(cleaned.map((p) => p.pack))];
+        if (!this.state.settings.enabledPacks.some((p) => availPacks.includes(p))) {
+          this.state.settings.enabledPacks = availPacks;
+        }
+        return { ok: true };
+      }
+
+      hostSkipTurn() {
+        if (!["PICK_PROMPT", "POINTING", "REVEAL"].includes(this.state.phase)) {
+          return { ok: false, error: "目前階段無法跳過回合" };
+        }
+        if (this.state.phase === "REVEAL") return this.nextTurn();
+        this.state.turnIndex += 1;
+        if (this.state.turnIndex < this.state.currentRoundTeamIds.length) return this.prepareTurn();
+        const mode = this.state.settings.gameMode;
+        if (mode === "coop2p") { this.state.turnIndex = 0; return this.prepareTurn(); }
+        const isPts = mode === "fellowship" && this.state.settings.fellowshipRule === "points";
+        if (isPts) {
+          if (this.state.roundNumber >= this.state.settings.totalRounds) { this.state.phase = "SETTLEMENT"; return { ok: true }; }
+          this.state.roundNumber += 1;
+          this.state.turnIndex = 0;
+          return this.prepareTurn();
+        }
+        const surviving = this.state.teams.filter((t) => t.alive);
+        if (surviving.length <= 1) { this.state.phase = "SETTLEMENT"; return { ok: true }; }
+        this.state.roundNumber += 1;
+        this.state.currentRoundTeamIds = surviving.map((t) => t.id);
+        this.state.turnIndex = 0;
+        return this.prepareTurn();
+      }
+
+      generateTeams() {
+        const mode = this.state.settings.gameMode;
+        const players = this.state.players;
+        if (mode === "coop2p") {
+          if (players.length !== 2) return { ok: false, error: "2人合作模式需要剛好 2 位玩家" };
+          this.state.teams = [{
+            id: "team_1", number: 1, playerAId: players[0].id, playerBId: players[1].id,
+            alive: true, lives: this.state.settings.coopLives, score: 0, matches: 0, streak: 0, maxStreak: 0,
+          }];
+        } else if (mode === "original") {
+          if (players.length < GAME_CONFIG.MIN_PLAYERS_ORIGINAL) return { ok: false, error: `原版最少需要 ${GAME_CONFIG.MIN_PLAYERS_ORIGINAL} 位玩家` };
+          const sh = shuffleArray(players);
+          const pairs = sh.map((p, i) => [p.id, sh[(i + 1) % sh.length].id]);
+          this.state.teams = shuffleArray(pairs).map((pair, idx) => ({
+            id: `team_${idx + 1}`, number: idx + 1, playerAId: pair[0], playerBId: pair[1],
+            alive: true, lives: 1, score: 0, matches: 0, streak: 0, maxStreak: 0,
+          }));
+        } else {
+          if (players.length < GAME_CONFIG.MIN_PLAYERS_FELLOWSHIP) return { ok: false, error: `固定拍檔賽最少需要 ${GAME_CONFIG.MIN_PLAYERS_FELLOWSHIP} 位玩家` };
+          if (players.length % 2 !== 0) return { ok: false, error: "固定拍檔賽需要雙數玩家（或轉用原版雙重配對！）" };
+          const sh = shuffleArray(players);
+          const lives = this.state.settings.fellowshipRule === "lives" ? this.state.settings.fellowshipLives : 99;
+          const teams = [];
+          for (let i = 0; i < sh.length; i += 2) {
+            teams.push({
+              id: `team_${teams.length + 1}`, number: teams.length + 1,
+              playerAId: sh[i].id, playerBId: sh[i + 1].id,
+              alive: true, lives, score: 0, matches: 0, streak: 0, maxStreak: 0,
+            });
+          }
+          this.state.teams = teams;
+        }
+        this.state.phase = "PAIRING";
+        this.state.roundNumber = 1;
+        this.state.history = [];
+        this.state.usedPromptIds = [];
+        this.state.coopOutcome = null;
+        this.state.replayNotice = false;
+        return { ok: true };
+      }
+
+      startMatch() {
+        if (!this.state.teams.length) {
+          const r = this.generateTeams();
+          if (!r.ok) return r;
+        }
+        this.state.roundNumber = 1;
+        this.state.currentRoundTeamIds = this.state.teams.filter((t) => t.alive).map((t) => t.id);
+        this.state.turnIndex = 0;
+        this.state.replayNotice = false;
+        return this.prepareTurn();
+      }
+
+      drawUnusedPrompts(count) {
+        const enabled = new Set(this.state.settings.enabledPacks);
+        let pool = this.state.prompts.filter((p) => enabled.has(p.pack));
+        if (pool.length < count) pool = this.state.prompts.slice();
+        const used = new Set(this.state.usedPromptIds);
+        let avail = pool.filter((p) => !used.has(p.id));
+        if (avail.length < count) {
+          this.state.usedPromptIds = [];
+          this.state.deckRecycledCount += 1;
+          avail = pool.slice();
+        }
+        const picked = shuffleArray(avail).slice(0, count);
+        picked.forEach((p) => this.state.usedPromptIds.push(p.id));
+        return picked;
+      }
+
+      prepareTurn() {
+        const teamId = this.state.currentRoundTeamIds[this.state.turnIndex];
+        const team = this.state.teams.find((t) => t.id === teamId);
+        if (!team) { this.state.phase = "SETTLEMENT"; return { ok: true }; }
+        const isHard = this.state.settings.gameMode === "coop2p" && this.state.settings.coopHardMode;
+        const candidates = this.drawUnusedPrompts(isHard ? 1 : 2);
+        this.state.phase = isHard ? "POINTING" : "PICK_PROMPT";
+        this.state.turn = {
+          teamId: team.id,
+          candidates,
+          votes: {},
+          swapUsed: isHard,
+          chosenPrompt: isHard ? candidates[0] : null,
+          choices: { A: null, B: null },
+          result: null,
+        };
+        return { ok: true };
+      }
+
+      selectPrompt(idx) {
+        if (this.state.phase !== "PICK_PROMPT" || !this.state.turn?.candidates[idx]) return { ok: false, error: "無效選項" };
+        this.state.turn.chosenPrompt = this.state.turn.candidates[idx];
+        this.state.phase = "POINTING";
+        return { ok: true };
+      }
+
+      swapPrompt(idx) {
+        if (this.state.phase !== "PICK_PROMPT" || !this.state.turn || this.state.turn.swapUsed) return { ok: false, error: "今局已換過題目" };
+        const [rep] = this.drawUnusedPrompts(1);
+        this.state.turn.candidates[idx] = rep;
+        this.state.turn.swapUsed = true;
+        this.state.turn.chosenPrompt = rep;
+        this.state.phase = "POINTING";
+        return { ok: true };
+      }
+
+      submitChoice(slot, target) {
+        if (this.state.phase !== "POINTING" || !this.state.turn) return { ok: false, error: "而家唔係指認階段" };
+        if (slot !== "A" && slot !== "B") return { ok: false, error: "無效位置" };
+        if (target !== "A" && target !== "B") return { ok: false, error: "無效目標" };
+        this.state.turn.choices[slot] = target;
+        if (this.state.turn.choices.A !== null && this.state.turn.choices.B !== null) {
+          this.resolveTurn();
+        }
+        return { ok: true };
+      }
+
+      resolveTurn() {
+        const t = this.state.turn;
+        const team = this.state.teams.find((x) => x.id === t.teamId);
+        const matched = t.choices.A === t.choices.B;
+        const pointedAtPlayerId = matched ? (t.choices.A === "A" ? team.playerAId : team.playerBId) : null;
+        if (matched) {
+          team.matches += 1;
+          team.streak += 1;
+          if (team.streak > team.maxStreak) team.maxStreak = team.streak;
+          team.score += GAME_CONFIG.POINTS_PER_MATCH + Math.max(0, team.streak - 1) * GAME_CONFIG.STREAK_BONUS_PER_LEVEL;
+        } else {
+          team.streak = 0;
+          const isPts = this.state.settings.gameMode === "fellowship" && this.state.settings.fellowshipRule === "points";
+          if (!isPts) {
+            team.lives = Math.max(0, team.lives - 1);
+            if (team.lives <= 0) team.alive = false;
+          }
+        }
+        t.result = {
+          matched, choiceA: t.choices.A, choiceB: t.choices.B, pointedAtPlayerId,
+          teamAliveAfter: team.alive, teamLivesAfter: team.lives, teamScoreAfter: team.score,
+        };
+        this.state.history.push({
+          round: this.state.roundNumber, teamId: team.id, teamNumber: team.number,
+          playerAId: team.playerAId, playerBId: team.playerBId,
+          promptText: t.chosenPrompt?.text || "", choiceA: t.choices.A, choiceB: t.choices.B, matched,
+        });
+        this.state.phase = "REVEAL";
+      }
+
+      nextTurn() {
+        if (this.state.phase !== "REVEAL") return { ok: false, error: "請先完成本局揭曉" };
+        const mode = this.state.settings.gameMode;
+        this.state.replayNotice = false;
+        if (mode === "coop2p") {
+          const team = this.state.teams[0];
+          if (team.matches >= this.state.settings.coopTarget) { this.state.coopOutcome = "victory"; this.state.phase = "SETTLEMENT"; return { ok: true }; }
+          if (team.lives <= 0) { this.state.coopOutcome = "defeat"; this.state.phase = "SETTLEMENT"; return { ok: true }; }
+          this.state.roundNumber += 1;
+          this.state.turnIndex = 0;
+          return this.prepareTurn();
+        }
+        this.state.turnIndex += 1;
+        if (this.state.turnIndex < this.state.currentRoundTeamIds.length) return this.prepareTurn();
+        const isPts = mode === "fellowship" && this.state.settings.fellowshipRule === "points";
+        if (isPts) {
+          if (this.state.roundNumber >= this.state.settings.totalRounds) { this.state.phase = "SETTLEMENT"; return { ok: true }; }
+          this.state.roundNumber += 1;
+          this.state.currentRoundTeamIds = this.state.teams.map((t) => t.id);
+          this.state.turnIndex = 0;
+          return this.prepareTurn();
+        }
+        const surviving = this.state.teams.filter((t) => t.alive);
+        if (surviving.length === 1) { this.state.phase = "SETTLEMENT"; return { ok: true }; }
+        if (surviving.length === 0) {
+          this.state.currentRoundTeamIds.forEach((tid) => {
+            const tm = this.state.teams.find((x) => x.id === tid);
+            if (tm) { tm.alive = true; tm.lives = 1; }
+          });
+          this.state.replayNotice = true;
+          this.state.turnIndex = 0;
+          return this.prepareTurn();
+        }
+        this.state.roundNumber += 1;
+        this.state.currentRoundTeamIds = surviving.map((t) => t.id);
+        this.state.turnIndex = 0;
+        return this.prepareTurn();
+      }
+
+      getPublicState() {
+        const s = this.state;
+        let safeTurn = null;
+        if (s.turn) {
+          const isReveal = s.phase === "REVEAL";
+          safeTurn = {
+            teamId: s.turn.teamId,
+            candidates: s.turn.candidates,
+            votes: s.turn.votes,
+            swapUsed: s.turn.swapUsed,
+            chosenPrompt: s.turn.chosenPrompt,
+            lockedA: s.turn.choices.A !== null,
+            lockedB: s.turn.choices.B !== null,
+            choices: isReveal ? s.turn.choices : null,
+            result: isReveal ? s.turn.result : null,
+          };
+        }
+        return {
+          ...s,
+          promptCount: s.prompts.length,
+          usedPromptCount: s.usedPromptIds.length,
+          turn: safeTurn,
+        };
+      }
+    }
+
+    // ========================================================================
+    // 5. App Controller State & WebSocket Client
+    // ========================================================================
+    const app = {
+      mode: "LANDING", // LANDING | ONLINE_HOST | ONLINE_PLAYER | LOCAL_HOST
+      workerAvailable: false,
+      roomCode: "",
+      hostToken: "",
+      playerId: "",
+      playerName: "",
+      playerAvatar: "😄",
+      ws: null,
+      wsConnected: false,
+      wsPingTimer: null,
+      wsReconnectTimer: null,
+      wsReconnectAttempts: 0,
+      roomState: null,
+      hostPrompts: DEFAULT_PROMPTS.map((p) => ({ ...p })),
+      localEngine: null,
+      revealAnimating: false,
+      revealedKey: "",
+      countdownTimer: null,
+    };
+
+    function getPlayerById(id) {
+      return app.roomState?.players?.find((p) => p.id === id) || { id, name: "團友", avatar: "😊" };
+    }
+
+    function getTeamById(id) {
+      return app.roomState?.teams?.find((t) => t.id === id) || null;
+    }
+
+    function saveSession() {
+      safeStorage.set("tty_session_v1", JSON.stringify({
+        mode: app.mode,
+        roomCode: app.roomCode,
+        hostToken: app.hostToken,
+        playerId: app.playerId,
+        playerName: app.playerName,
+        playerAvatar: app.playerAvatar,
+      }));
+    }
+
+    function clearSession() {
+      safeStorage.remove("tty_session_v1");
+    }
+
+    function closeWs() {
+      clearInterval(app.wsPingTimer);
+      clearTimeout(app.wsReconnectTimer);
+      if (app.ws) {
+        try { app.ws.onclose = null; app.ws.close(); } catch (_e) {}
+        app.ws = null;
+      }
+      app.wsConnected = false;
+    }
+
+    function sendWs(payload) {
+      if (app.ws && app.ws.readyState === WebSocket.OPEN) {
+        app.ws.send(JSON.stringify(payload));
+        return true;
+      }
+      showToast("⚠️ 連線未就緒，正在重連...");
+      return false;
+    }
+
+    function connectWs() {
+      closeWs();
+      if (!app.roomCode) return;
+      const proto = location.protocol === "https:" ? "wss:" : "ws:";
+      const role = app.mode === "ONLINE_HOST" ? "host" : "player";
+      const tokenQ = role === "host" ? `&token=${encodeURIComponent(app.hostToken)}` : "";
+      const wsUrl = `${proto}//${location.host}/api/room/${encodeURIComponent(app.roomCode)}/ws?role=${role}${tokenQ}`;
+
+      const ws = new WebSocket(wsUrl);
+      app.ws = ws;
+
+      ws.onopen = () => {
+        app.wsConnected = true;
+        app.wsReconnectAttempts = 0;
+        acquireWakeLock();
+        clearInterval(app.wsPingTimer);
+        app.wsPingTimer = setInterval(() => {
+          if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "ping" }));
+        }, GAME_CONFIG.WS_PING_INTERVAL_MS);
+
+        if (app.mode === "ONLINE_PLAYER" && app.playerName) {
+          ws.send(JSON.stringify({
+            type: "join",
+            playerId: app.playerId || undefined,
+            name: app.playerName,
+            avatar: app.playerAvatar,
+          }));
+        }
+      };
+
+      ws.onmessage = (ev) => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch (_e) { return; }
+        if (msg.type === "pong") return;
+        if (msg.type === "error") {
+          showToast(`⚠️ ${msg.message || "操作失敗"}`);
+          return;
+        }
+        if (msg.type === "joined" && msg.player) {
+          app.playerId = msg.player.id;
+          app.playerName = msg.player.name;
+          app.playerAvatar = msg.player.avatar;
+          saveSession();
+          showToast(`✅ 已加入房間 ${app.roomCode}！`);
+          return;
+        }
+        if (msg.type === "welcome" || msg.type === "state") {
+          if (msg.prompts) app.hostPrompts = msg.prompts;
+          applyNewState(msg.state);
+        }
+      };
+
+      ws.onclose = () => {
+        app.wsConnected = false;
+        clearInterval(app.wsPingTimer);
+        if (app.mode === "ONLINE_HOST" || app.mode === "ONLINE_PLAYER") {
+          showToast("🟠 連線中斷，正在自動重連...");
+          render();
+          const delay = Math.min(8000, GAME_CONFIG.WS_RECONNECT_BASE_MS * Math.pow(1.4, app.wsReconnectAttempts++));
+          app.wsReconnectTimer = setTimeout(connectWs, delay);
+        }
+      };
+
+      ws.onerror = () => {
+        // onclose will trigger reconnect cleanly
+      };
+    }
+
+    function applyNewState(nextState) {
+      const prevPhase = app.roomState?.phase;
+      app.roomState = nextState;
+      if (nextState?.phase === "LOBBY") {
+        app.revealedKey = "";
+      }
+
+      // Trigger countdown swivel animation when entering REVEAL
+      if (nextState?.phase === "REVEAL" && nextState.turn?.result) {
+        const key = `${nextState.roundNumber}_${nextState.turnIndex}_${nextState.history?.length || 0}`;
+        if (prevPhase !== "REVEAL" && app.revealedKey !== key) {
+          app.revealedKey = key;
+          triggerRevealSequence(nextState.turn.result.matched);
+          return;
+        }
+      } else {
+        clearTimeout(app.countdownTimer);
+        app.revealAnimating = false;
+      }
+
+      if (nextState?.phase === "SETTLEMENT" && prevPhase !== "SETTLEMENT") {
+        playSfx("fanfare");
+      }
+      render();
+      if (document.getElementById("dlg-host")?.open) renderHostPanelBody();
+      if (document.getElementById("dlg-settings")?.open) renderSettingsBody();
+    }
+
+    function triggerRevealSequence(isMatch) {
+      clearTimeout(app.countdownTimer);
+      app.revealAnimating = true;
+      render();
+
+      const steps = ["3", "2", "1", "指！"];
+      let idx = 0;
+      const tick = () => {
+        const pill = document.getElementById("countdown-pill");
+        if (pill) {
+          pill.textContent = steps[idx];
+          pill.classList.add("show");
+        }
+        playSfx("tick");
+        idx += 1;
+        if (idx < steps.length) {
+          app.countdownTimer = setTimeout(tick, GAME_CONFIG.COUNTDOWN_STEP_MS);
+        } else {
+          app.countdownTimer = setTimeout(() => {
+            app.revealAnimating = false;
+            playSfx(isMatch ? "match" : "mismatch");
+            render();
+          }, 420);
+        }
+      };
+      tick();
+    }
+
+    // Unified action dispatcher (Online Worker OR Local Engine)
+    function dispatchAction(type, payload = {}) {
+      if (app.mode === "ONLINE_HOST" || app.mode === "ONLINE_PLAYER") {
+        return sendWs({ type, ...payload });
+      }
+      if (app.mode === "LOCAL_HOST" && app.localEngine) {
+        const eng = app.localEngine;
+        let res = { ok: true };
+        switch (type) {
+          case "host_add_offline_player": res = eng.addPlayer(payload.name, payload.avatar); break;
+          case "host_remove_player": res = eng.removePlayer(payload.playerId); break;
+          case "host_update_settings": res = eng.updateSettings(payload.settings); break;
+          case "host_update_prompts": res = eng.updatePrompts(payload.prompts); app.hostPrompts = eng.state.prompts; break;
+          case "host_generate_teams": res = eng.generateTeams(); break;
+          case "host_start_match": res = eng.startMatch(); break;
+          case "host_select_prompt": res = eng.selectPrompt(payload.index); break;
+          case "host_swap_prompt": res = eng.swapPrompt(payload.index); break;
+          case "host_force_choice": res = eng.submitChoice(payload.slot, payload.target); break;
+          case "host_next_turn": res = eng.nextTurn(); break;
+          case "host_skip_turn": res = eng.hostSkipTurn(); break;
+          case "host_edit_team": {
+            const tm = eng.state.teams.find((t) => t.id === payload.teamId);
+            if (tm && payload.patch) {
+              if (typeof payload.patch.score === "number") tm.score = Math.max(0, payload.patch.score);
+              if (typeof payload.patch.lives === "number") { tm.lives = Math.max(0, payload.patch.lives); tm.alive = tm.lives > 0; }
+              if (typeof payload.patch.alive === "boolean") {
+                tm.alive = payload.patch.alive;
+                if (tm.alive && tm.lives <= 0) tm.lives = 1;
+                if (!tm.alive) tm.lives = 0;
+              }
+            }
+            break;
+          }
+          case "host_jump_settlement": eng.state.phase = "SETTLEMENT"; break;
+          case "host_reset_lobby":
+            eng.state.phase = "LOBBY";
+            eng.state.teams = [];
+            eng.state.turn = null;
+            eng.state.currentRoundTeamIds = [];
+            eng.state.turnIndex = 0;
+            eng.state.roundNumber = 1;
+            eng.state.history = [];
+            eng.state.replayNotice = false;
+            eng.state.coopOutcome = null;
+            app.revealedKey = "";
+            break;
+        }
+        if (!res.ok) {
+          showToast(`⚠️ ${res.error}`);
+          return false;
+        }
+        applyNewState(eng.getPublicState());
+        return true;
+      }
+      return false;
+    }
+
+    // ========================================================================
+    // 6. Render Functions (Landing, Host Projector, Mobile Player)
+    // ========================================================================
+    function render() {
+      const root = document.getElementById("app-root");
+      if (!root) return;
+
+      if (app.mode === "LANDING") {
+        root.innerHTML = renderLanding();
+        bindLandingEvents();
+        return;
+      }
+
+      if (app.mode === "ONLINE_PLAYER") {
+        root.innerHTML = renderMobilePlayer();
+        bindMobileEvents();
+        return;
+      }
+
+      // Host / Projector View (ONLINE_HOST or LOCAL_HOST)
+      if (!app.roomState) {
+        root.innerHTML = `<div class="card" style="text-align:center;"><h2>⏳ 正在連線至遊戲房間...</h2></div>`;
+        return;
+      }
+
+      const p = app.roomState.phase;
+      let html = "";
+      if (p === "LOBBY") html = renderHostLobby();
+      else if (p === "PAIRING") html = renderHostPairing();
+      else if (p === "PICK_PROMPT") html = renderHostPickPrompt();
+      else if (p === "POINTING" || p === "REVEAL") html = renderHostArena();
+      else if (p === "SETTLEMENT") html = renderSettlement(true);
+
+      root.innerHTML = html;
+      bindHostEvents();
+    }
+
+    function renderLanding() {
+      const onlineBadge = app.workerAvailable
+        ? `<span class="notice-pill" style="background:#DCFCE7;color:#166534;">🟢 已連接即時多人伺服器（手機連線就緒）</span>`
+        : `<span class="notice-pill" style="background:#FEF3C7;color:#92400E;">🟡 離線預覽模式（部署至 Cloudflare Worker 後即啟用手機連線）</span>`;
+
+      const urlRoom = new URLSearchParams(location.search).get("room") || "";
+
+      return `
+        <section class="card-hero">
+          <div class="pill-heading">🎉 默契吐槽派對・異手同指</div>
+          <h1 class="landing-hero-title">👆 異手同指 That's Totally You</h1>
+          <p class="landing-sub">唔准傾計、唔准打眼色！台上兩位拍檔同時操作「旋轉機關手」，只要兩隻手指<strong>指向同一個人</strong>就成功過關！支援原版雙重配對淘汰、團契固定拍檔同 2 人合作。</p>
+          ${onlineBadge}
+        </section>
+
+        <hr class="dashed-divider" />
+
+        <div class="landing-grid">
+          <div class="mode-entry-card">
+            <div>
+              <h3>🖥️ 主持開房（手機連線）</h3>
+              <p style="margin-top:8px;">開投影機大螢幕做主持台，自動生成房號同 QR Code。台下團友用手機投票揀題，台上兩位用手機秘密指認！</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-create-online-room" ${app.workerAvailable ? "" : "disabled"}>
+              🚀 開新房間（大螢幕）
+            </button>
+          </div>
+
+          <div class="mode-entry-card">
+            <div>
+              <h3>📱 團友手機加入</h3>
+              <p style="margin-top:8px;">輸入投影機上嘅 4 位數房號，用手機參與投票揀題同秘密指認。</p>
+              <div class="field-row" style="margin-top:12px;margin-bottom:0;">
+                <input type="text" class="input tabular" id="inp-join-code" maxlength="4" placeholder="4位房號 (例: A7K2)" value="${escapeHtml(urlRoom.toUpperCase())}" style="width:160px;text-transform:uppercase;font-weight:900;letter-spacing:0.12em;" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-join-online-room" ${app.workerAvailable ? "" : "disabled"}>
+              📲 進入房間
+            </button>
+          </div>
+
+          <div class="mode-entry-card">
+            <div>
+              <h3>🎮 單機主持／離線試玩</h3>
+              <p style="margin-top:8px;">唔使連線！即開即玩全套規則，台上兩位可以用鍵盤盲按（<code>A/D</code> vs <code>←/→</code>）或由主持現場操作。</p>
+            </div>
+            <button type="button" class="btn btn-yellow" id="btn-start-local-mode">
+              ⚡ 立即單機開玩
+            </button>
+          </div>
+        </div>
+        <p class="footer-note">✨ 適合 2–20 位團友・10–20 分鐘快速炒熱氣氛</p>
+      `;
+    }
+
+    function renderHostLobby() {
+      const s = app.roomState;
+      const set = s.settings;
+      const isOnline = app.mode === "ONLINE_HOST";
+      const minNeed = set.gameMode === "coop2p" ? 2 : set.gameMode === "original" ? GAME_CONFIG.MIN_PLAYERS_ORIGINAL : GAME_CONFIG.MIN_PLAYERS_FELLOWSHIP;
+
+      const playerChips = s.players.map((p) => `
+        <span class="player-chip ${p.isOffline ? "offline-tag" : ""}">
+          <span class="dot ${p.connected || p.isOffline ? "" : "off"}"></span>
+          <span>${escapeHtml(p.avatar)} ${escapeHtml(p.name)}</span>
+          ${p.isOffline ? `<small style="color:var(--text-muted);">(現場)</small>` : ""}
+          <button type="button" class="chip-del" data-remove-player="${escapeHtml(p.id)}" aria-label="移除 ${escapeHtml(p.name)}">✕</button>
+        </span>
+      `).join("");
+
+      return `
+        <div class="card-hero" style="padding:20px 24px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;">
+            <div class="room-pin-box">
+              <span style="font-weight:900;">${isOnline ? "房號 PIN" : "單機模式"}</span>
+              <span class="room-pin-code tabular">${escapeHtml(s.roomCode)}</span>
+            </div>
+            ${isOnline ? `<button type="button" class="btn btn-primary" id="btn-lobby-show-qr">📱 放大 QR Code 俾團友掃</button>` : ""}
+          </div>
+          <p style="margin:10px 0 0;font-weight:700;">
+            ${isOnline ? "請團友掃 QR Code 或輸入房號加入；冇帶手機嘅團友亦可以由主持手動加入！" : "單機主持模式：手動加入團友名稱，或直接用預設名單試玩！"}
+          </p>
+        </div>
+
+        <hr class="dashed-divider" />
+
+        <div class="lobby-grid">
+          <section class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <h2 style="margin:0;font-size:1.3rem;">👥 已加入團友（<span class="tabular">${s.players.length}</span> 人）</h2>
+              <span style="font-size:0.88rem;color:var(--text-muted);font-weight:700;">最少需要 ${minNeed} 人</span>
+            </div>
+
+            <div class="field-row" style="margin-top:14px;">
+              <input type="text" class="input" id="inp-offline-player" maxlength="${GAME_CONFIG.MAX_PLAYER_NAME_LEN}" placeholder="手動加入現場團友名稱..." style="flex:1;" />
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-offline-player">➕ 加入團友</button>
+            </div>
+
+            <div class="roster-chips">
+              ${playerChips || `<p style="color:var(--text-muted);margin:8px 0;">未有團友加入，快啲掃 QR Code 或者手動加入！</p>`}
+            </div>
+          </section>
+
+          <section class="card">
+            <h2 style="margin:0 0 12px;font-size:1.3rem;">🎛️ 遊戲模式設定</h2>
+            <div class="seg-group">
+              <button type="button" class="seg-btn ${set.gameMode === "original" ? "active" : ""}" data-set-mode="original">
+                🃏 原版雙重配對<br/><small>3–12人・每人2拍檔</small>
+              </button>
+              <button type="button" class="seg-btn ${set.gameMode === "fellowship" ? "active" : ""}" data-set-mode="fellowship">
+                🤝 團契固定拍檔<br/><small>4–20人・命數/積分</small>
+              </button>
+              <button type="button" class="seg-btn ${set.gameMode === "coop2p" ? "active" : ""}" data-set-mode="coop2p">
+                💖 2人合作挑戰<br/><small>3條命衝9次共識</small>
+              </button>
+            </div>
+
+            ${set.gameMode === "fellowship" ? `
+              <div class="field-row">
+                <label style="font-weight:800;">賽制：</label>
+                <select class="select" id="sel-fellowship-rule">
+                  <option value="lives" ${set.fellowshipRule === "lives" ? "selected" : ""}>❤️ 命數淘汰制</option>
+                  <option value="points" ${set.fellowshipRule === "points" ? "selected" : ""}>🏆 積分制（唔淘汰）</option>
+                </select>
+                ${set.fellowshipRule === "lives" ? `
+                  <label style="font-weight:800;">命數：</label>
+                  <select class="select" id="sel-fellowship-lives">
+                    ${[1, 2, 3].map((n) => `<option value="${n}" ${set.fellowshipLives === n ? "selected" : ""}>${n} 條命</option>`).join("")}
+                  </select>
+                ` : `
+                  <label style="font-weight:800;">總輪數：</label>
+                  <select class="select" id="sel-fellowship-rounds">
+                    ${[2, 3, 4, 5].map((n) => `<option value="${n}" ${set.totalRounds === n ? "selected" : ""}>每組答 ${n} 題</option>`).join("")}
+                  </select>
+                `}
+              </div>
+            ` : ""}
+
+            ${set.gameMode === "coop2p" ? `
+              <div class="field-row">
+                <label style="font-weight:800;display:flex;align-items:center;gap:8px;cursor:pointer;">
+                  <input type="checkbox" id="chk-coop-hard" ${set.coopHardMode ? "checked" : ""} />
+                  🔥 困難模式（每次只抽 1 條題目，冇得 2 選 1）
+                </label>
+              </div>
+            ` : ""}
+
+            <p style="font-size:0.9rem;color:var(--text-muted);margin:6px 0 16px;">
+              📚 目前啟用題庫：<strong>${s.promptCount}</strong> 條不重複題目（可按右上角「⚙️ 設定/題庫」自訂）
+            </p>
+
+            <button type="button" class="btn btn-primary" id="btn-generate-teams" style="width:100%;">
+              🎲 隨機分組配對，準備開局！
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderHostPairing() {
+      const s = app.roomState;
+      const modeName = s.settings.gameMode === "original" ? "原版雙重配對（每人同 2 位唔同拍檔組隊！）"
+        : s.settings.gameMode === "coop2p" ? "2 人合作挑戰（3 條命衝 9 次共識）"
+        : "團契固定拍檔賽";
+
+      const teamCards = s.teams.map((t) => {
+        const pA = getPlayerById(t.playerAId);
+        const pB = getPlayerById(t.playerBId);
+        return `
+          <div class="team-card">
+            <span class="team-num">第 ${t.number} 組</span>
+            <div class="team-members">${escapeHtml(pA.avatar)} ${escapeHtml(pA.name)} 🤝 ${escapeHtml(pB.avatar)} ${escapeHtml(pB.name)}</div>
+            <div class="team-stats">${s.settings.gameMode === "fellowship" && s.settings.fellowshipRule === "points" ? "🏆 積分制" : `❤️ ${t.lives} 條命`}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div class="pill-heading">🤝 組隊配對完成！</div>
+              <p style="margin:8px 0 0;color:var(--text-muted);font-weight:700;">${escapeHtml(modeName)}</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-pill-white" id="btn-reshuffle-teams">🔀 重新洗牌配對</button>
+              <button type="button" class="btn btn-primary" id="btn-start-match">🚀 正式開波！</button>
+            </div>
+          </div>
+          <div class="teams-grid">${teamCards}</div>
+        </section>
+      `;
+    }
+
+    function renderHostPickPrompt() {
+      const s = app.roomState;
+      const turn = s.turn;
+      const team = getTeamById(turn.teamId);
+      const pA = getPlayerById(team.playerAId);
+      const pB = getPlayerById(team.playerBId);
+
+      const votes = Object.values(turn.votes || {});
+      const v0 = votes.filter((v) => v === 0).length;
+      const v1 = votes.filter((v) => v === 1).length;
+
+      const cards = turn.candidates.map((c, idx) => `
+        <div class="prompt-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="pill-heading" style="font-size:0.88rem;padding:4px 14px;">題目 ${idx === 0 ? "A" : "B"}</span>
+              <span class="vote-pill tabular">🗳️ 台下投票：${idx === 0 ? v0 : v1} 票</span>
+            </div>
+            <div class="prompt-text">${escapeHtml(c.text)}</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" data-select-prompt="${idx}" style="flex:1;">✅ 揀呢題考佢哋！</button>
+            ${!turn.swapUsed ? `<button type="button" class="btn btn-pill-white btn-sm" data-swap-prompt="${idx}" title="換一張新題目（換完必須答新題）">🔄 換一張</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        ${s.replayNotice ? `<div class="result-banner mismatch" style="margin-top:0;margin-bottom:16px;background:var(--accent-secondary);"><h2>🔁 全員淘汰・原班重賽！</h2><p>上一輪全部隊伍都冇達成共識，所有隊伍自動復活再戰一輪！</p></div>` : ""}
+
+        <div class="arena-banner">
+          <div class="pill-heading">🔥 第 <span class="tabular">${s.roundNumber}</span> 輪・答題位：第 ${team.number} 組</div>
+          <h2 style="margin:10px 0 4px;font-size:1.75rem;">${escapeHtml(pA.avatar)} ${escapeHtml(pA.name)}  ⚡  ${escapeHtml(pB.avatar)} ${escapeHtml(pB.name)}</h2>
+          <p style="margin:0;font-weight:700;">${s.settings.gameMode === "coop2p" ? "揀一條你哋最有信心達成共識嘅題目！" : "台下團友請喺手機投票，幫佢哋揀一條最難達成共識嘅題目！"}</p>
+        </div>
+
+        <div class="prompt-grid">${cards}</div>
+
+        ${renderScoreboardStrip()}
+      `;
+    }
+
+    function renderHostArena() {
+      const s = app.roomState;
+      const turn = s.turn;
+      const team = getTeamById(turn.teamId);
+      const pA = getPlayerById(team.playerAId);
+      const pB = getPlayerById(team.playerBId);
+      const isReveal = s.phase === "REVEAL" && !app.revealAnimating && turn.result;
+
+      let handAClass = "hand-a-neutral";
+      let handBClass = "hand-b-neutral";
+      if (isReveal) {
+        handAClass = turn.result.choiceA === "A" ? "hand-point-left" : "hand-point-right";
+        handBClass = turn.result.choiceB === "A" ? "hand-point-left" : "hand-point-right";
+      }
+
+      const pointedA = isReveal && turn.result.matched && turn.result.choiceA === "A";
+      const pointedB = isReveal && turn.result.matched && turn.result.choiceA === "B";
+
+      const revealChoiceLabel = (choice) => {
+        if (!choice) return "";
+        return choice === "A" ? `👉 指咗 ${escapeHtml(pA.name)}` : `👉 指咗 ${escapeHtml(pB.name)}`;
+      };
+
+      return `
+        <div class="arena-banner">
+          <div class="pill-heading">🔥 第 <span class="tabular">${s.roundNumber}</span> 輪・第 ${team.number} 組答題位</div>
+          <div class="arena-question">「${escapeHtml(turn.chosenPrompt?.text || "")}」</div>
+        </div>
+
+        <section class="swivel-stage">
+          <div class="seat-box ${turn.lockedA && !isReveal ? "locked" : ""} ${pointedA ? "winner-pointed" : ""}">
+            <div class="seat-avatar">${escapeHtml(pA.avatar)}</div>
+            <div class="seat-name">${escapeHtml(pA.name)}</div>
+            <div class="seat-status ${turn.lockedA ? "is-locked" : ""}">
+              ${isReveal ? revealChoiceLabel(turn.result.choiceA) : turn.lockedA ? "✅ 已秘密鎖定！" : "🤔 思考中..."}
+            </div>
+            ${s.phase === "POINTING" && (app.mode === "LOCAL_HOST" || pA.isOffline) ? `
+              <div style="margin-top:12px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-local-pick="A:A">👈 指自己 (A)</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-local-pick="A:B">👉 指隊友 (D)</button>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="turntable-wrap">
+            <div class="countdown-pill tabular" id="countdown-pill">3</div>
+            <svg class="swivel-svg" viewBox="0 0 320 220" aria-label="旋轉機關手">
+              <!-- Carnival Turntable Base -->
+              <rect x="20" y="150" width="280" height="54" rx="27" fill="#F3C242" stroke="#4A3222" stroke-width="5"/>
+              <rect x="34" y="160" width="252" height="34" rx="17" fill="#FFFDF8" stroke="#F08CAE" stroke-width="3" stroke-dasharray="8 6"/>
+              <text x="160" y="182" text-anchor="middle" font-size="14" font-weight="900" fill="#4A3222">
+                ${isReveal ? (turn.result.matched ? "✨ 異手同指 ✨" : "💥 各指各的 💥") : "🤫 唔准傾計・同時指認"}
+              </text>
+
+              <!-- Left Pivot Stand (Player A's Hand) -->
+              <circle cx="100" cy="148" r="18" fill="#E63E7A" stroke="#4A3222" stroke-width="4"/>
+              <g class="hand-pivot ${handAClass}">
+                <!-- Cartoon Pointing Hand A (Up = 0deg, Left = -90deg, Right = +90deg) -->
+                <rect x="92" y="88" width="16" height="52" rx="8" fill="#FFE0BD" stroke="#4A3222" stroke-width="4"/>
+                <circle cx="100" cy="84" r="19" fill="#FFE0BD" stroke="#4A3222" stroke-width="4"/>
+                <rect x="93" y="34" width="14" height="44" rx="7" fill="#FFE0BD" stroke="#4A3222" stroke-width="4"/>
+                <circle cx="100" cy="148" r="7" fill="#FFFFFF"/>
+              </g>
+
+              <!-- Right Pivot Stand (Player B's Hand) -->
+              <circle cx="220" cy="148" r="18" fill="#1EA1E8" stroke="#4A3222" stroke-width="4"/>
+              <g class="hand-pivot ${handBClass}">
+                <!-- Cartoon Pointing Hand B -->
+                <rect x="212" y="88" width="16" height="52" rx="8" fill="#FFD2A6" stroke="#4A3222" stroke-width="4"/>
+                <circle cx="220" cy="84" r="19" fill="#FFD2A6" stroke="#4A3222" stroke-width="4"/>
+                <rect x="213" y="34" width="14" height="44" rx="7" fill="#FFD2A6" stroke="#4A3222" stroke-width="4"/>
+                <circle cx="220" cy="148" r="7" fill="#FFFFFF"/>
+              </g>
+            </svg>
+            ${s.phase === "POINTING" ? `<div class="notice-pill">📱 答題位兩位請喺手機秘密作答（${app.mode === "LOCAL_HOST" ? "或按鍵盤 A/D 及 ←/→" : "齊人自動 3-2-1 揭曉"}）</div>` : ""}
+          </div>
+
+          <div class="seat-box seat-b ${turn.lockedB && !isReveal ? "locked" : ""} ${pointedB ? "winner-pointed" : ""}">
+            <div class="seat-avatar">${escapeHtml(pB.avatar)}</div>
+            <div class="seat-name">${escapeHtml(pB.name)}</div>
+            <div class="seat-status ${turn.lockedB ? "is-locked" : ""}">
+              ${isReveal ? revealChoiceLabel(turn.result.choiceB) : turn.lockedB ? "✅ 已秘密鎖定！" : "🤔 思考中..."}
+            </div>
+            ${s.phase === "POINTING" && (app.mode === "LOCAL_HOST" || pB.isOffline) ? `
+              <div style="margin-top:12px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-local-pick="B:A">👈 指隊友 (←)</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-local-pick="B:B">👉 指自己 (→)</button>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+
+        ${isReveal ? `
+          <div class="result-banner ${turn.result.matched ? "match" : "mismatch"}">
+            <h2>${turn.result.matched ? "🎉 異手同指！默契滿分！" : "💥 哎呀！各指各的！"}</h2>
+            <p>
+              ${turn.result.matched
+                ? `兩位一致指向【${escapeHtml(getPlayerById(turn.result.pointedAtPlayerId).name)}】！順利晉級＋加分！`
+                : (s.settings.gameMode === "fellowship" && s.settings.fellowshipRule === "points"
+                    ? "今題冇達成共識，唔扣命，下輪再接再厲！"
+                    : (turn.result.teamAliveAfter
+                        ? `扣 1 條命，呢組仲剩 ${turn.result.teamLivesAfter} 條命！`
+                        : "呢組正式淘汰出局！多謝參與！"))
+              }
+            </p>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-yellow" id="btn-next-turn">➡️ 下一組 / 繼續 (Space)</button>
+            </div>
+          </div>
+        ` : ""}
+
+        ${renderScoreboardStrip()}
+      `;
+    }
+
+    function renderScoreboardStrip() {
+      const s = app.roomState;
+      const isPoints = s.settings.gameMode === "fellowship" && s.settings.fellowshipRule === "points";
+      const isCoop = s.settings.gameMode === "coop2p";
+      const activeTeamId = s.turn?.teamId;
+
+      if (isCoop && s.teams[0]) {
+        const t = s.teams[0];
+        return `
+          <hr class="dashed-divider" />
+          <div class="card" style="text-align:center;">
+            <span class="pill-heading">💖 2人合作進度：<span class="tabular">${t.matches} / ${s.settings.coopTarget}</span> 次共識 ・ ❤️ 剩餘命數：<span class="tabular">${t.lives}</span></span>
+          </div>
+        `;
+      }
+
+      const cards = s.teams.map((t) => {
+        const pA = getPlayerById(t.playerAId);
+        const pB = getPlayerById(t.playerBId);
+        return `
+          <div class="team-card ${t.id === activeTeamId ? "active-team" : ""} ${!t.alive ? "eliminated" : ""}">
+            <span class="team-num">第 ${t.number} 組 ${t.id === activeTeamId ? "🔥" : ""}</span>
+            <div class="team-members">${escapeHtml(pA.name)} &amp; ${escapeHtml(pB.name)}</div>
+            <div class="team-stats tabular">
+              ${isPoints ? `🏆 ${t.score} 分 (${t.matches}次共識)` : (t.alive ? `❤️ ${t.lives} 命 ・ ✨ ${t.matches}次共識` : "💀 已淘汰")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <hr class="dashed-divider" />
+        <div class="teams-grid">${cards}</div>
+      `;
+    }
+
+    function renderSettlement(isHost) {
+      const s = app.roomState;
+      const isCoop = s.settings.gameMode === "coop2p";
+      const isPoints = s.settings.gameMode === "fellowship" && s.settings.fellowshipRule === "points";
+
+      // Rank teams cleanly (alive first, then score, then matches, then maxStreak)
+      const sorted = s.teams.slice().sort((a, b) => {
+        if (!isPoints && a.alive !== b.alive) return a.alive ? -1 : 1;
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.matches !== a.matches) return b.matches - a.matches;
+        return b.maxStreak - a.maxStreak;
+      });
+
+      const title = isCoop
+        ? (s.coopOutcome === "victory" ? "🏆 合作通關！天生絕配！" : "💥 挑戰失敗，下次再戰！")
+        : "🏆 終極默契拍檔誕生！";
+
+      const rows = sorted.map((t, i) => {
+        const pA = getPlayerById(t.playerAId);
+        const pB = getPlayerById(t.playerBId);
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+        return `
+          <div class="podium-row ${i === 0 ? "rank-1" : ""}">
+            <div>${medal} 第 ${t.number} 組：${escapeHtml(pA.avatar)} ${escapeHtml(pA.name)} 🤝 ${escapeHtml(pB.avatar)} ${escapeHtml(pB.name)}</div>
+            <div class="tabular" style="color:var(--accent-primary);">
+              ${isPoints ? `${t.score} 分` : (t.alive ? "👑 存活冠軍" : "已淘汰")} ・ ${t.matches} 次共識
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="card-hero">
+          <div class="pill-heading">🎉 遊戲結算</div>
+          <h1 class="landing-hero-title">${title}</h1>
+          <p class="landing-sub">今場一共玩咗 <strong class="tabular">${s.history.length}</strong> 條默契題目！</p>
+        </section>
+
+        <hr class="dashed-divider" />
+
+        <section class="card">
+          <h2 style="margin:0 0 12px;">🏅 默契排行榜</h2>
+          <div class="podium-list">${rows}</div>
+          ${isHost ? `
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+              <button type="button" class="btn btn-primary" id="btn-play-again">🔄 原班人馬返回大堂再開一局</button>
+            </div>
+          ` : `<p style="text-align:center;color:var(--text-muted);font-weight:700;">等待主持開下一局...</p>`}
+        </section>
+      `;
+    }
+
+    function renderMobilePlayer() {
+      // Step 1: Not yet registered nickname
+      if (!app.playerId) {
+        const avatars = GAME_CONFIG.AVATARS.map((av) => `
+          <button type="button" class="avatar-opt ${app.playerAvatar === av ? "selected" : ""}" data-pick-avatar="${av}">${av}</button>
+        `).join("");
+        return `
+          <section class="card mobile-panel">
+            <div class="pill-heading">📱 加入房間：${escapeHtml(app.roomCode)}</div>
+            <h2 style="margin:14px 0 8px;">輸入你嘅暱稱同頭像</h2>
+            <input type="text" class="input" id="inp-player-name" maxlength="${GAME_CONFIG.MAX_PLAYER_NAME_LEN}" placeholder="例：阿樂 / Chloe" value="${escapeHtml(app.playerName)}" style="width:100%;" />
+            <div class="avatar-picker">${avatars}</div>
+            <button type="button" class="btn btn-primary" id="btn-submit-join" style="width:100%;">🚀 加入大堂</button>
+          </section>
+        `;
+      }
+
+      const s = app.roomState;
+      if (!s) {
+        return `<div class="card mobile-panel" style="text-align:center;"><h3>⏳ 同步房間狀態中...</h3></div>`;
+      }
+
+      const myTeams = s.teams.filter((t) => t.playerAId === app.playerId || t.playerBId === app.playerId);
+
+      if (s.phase === "LOBBY" || s.phase === "PAIRING") {
+        const partnerText = myTeams.length
+          ? myTeams.map((t) => {
+              const partnerId = t.playerAId === app.playerId ? t.playerBId : t.playerAId;
+              const partner = getPlayerById(partnerId);
+              return `第 ${t.number} 組：${escapeHtml(partner.avatar)} ${escapeHtml(partner.name)}`;
+            }).join("<br/>")
+          : "等待主持隨機分組...";
+        return `
+          <section class="card mobile-panel" style="text-align:center;">
+            <div class="pill-heading">房號 ${escapeHtml(s.roomCode)} ・ ${app.wsConnected ? "🟢 已連線" : "🟠 重連中"}</div>
+            <div style="font-size:3rem;margin:12px 0 4px;">${escapeHtml(app.playerAvatar)}</div>
+            <h2 style="margin:0 0 8px;">${escapeHtml(app.playerName)}</h2>
+            <p style="color:var(--text-muted);font-weight:700;">目前大堂共有 <span class="tabular">${s.players.length}</span> 位團友</p>
+            <div style="background:#FFF8E7;border:2px solid var(--bg-hero);border-radius:18px;padding:14px;margin-top:14px;font-weight:800;">
+              <div style="font-size:0.88rem;color:var(--text-muted);margin-bottom:4px;">你嘅拍檔</div>
+              <div>${partnerText}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      if (s.phase === "SETTLEMENT") {
+        return `<div class="mobile-panel">${renderSettlement(false)}</div>`;
+      }
+
+      const turn = s.turn;
+      const team = getTeamById(turn.teamId);
+      const pA = getPlayerById(team.playerAId);
+      const pB = getPlayerById(team.playerBId);
+      const isHotSeat = app.playerId === team.playerAId || app.playerId === team.playerBId;
+      const isSlotA = app.playerId === team.playerAId;
+
+      if (s.phase === "PICK_PROMPT") {
+        if (isHotSeat && s.settings.gameMode !== "coop2p") {
+          return `
+            <section class="card mobile-panel" style="text-align:center;">
+              <div class="pill-heading">🔥 你上咗答題位！</div>
+              <h2 style="margin:14px 0 8px;">拍檔：${escapeHtml(isSlotA ? pB.name : pA.name)}</h2>
+              <p style="color:var(--text-muted);font-weight:700;">台下團友正在幫你哋揀緊最刁鑽嘅題目，準備好默契心電感應！</p>
+            </section>
+          `;
+        }
+        const myVote = turn.votes?.[app.playerId];
+        return `
+          <section class="card mobile-panel">
+            <div class="pill-heading">🗳️ 幫【${escapeHtml(pA.name)} &amp; ${escapeHtml(pB.name)}】揀題！</div>
+            <p style="color:var(--text-muted);font-weight:700;margin:10px 0;">揀一條你覺得佢哋最容易意見不合嘅題目：</p>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${turn.candidates.map((c, idx) => `
+                <button type="button" class="btn ${myVote === idx ? "btn-primary" : "btn-pill-white"}" data-vote-prompt="${idx}" style="text-align:left;padding:16px;border-radius:20px;border:3px solid ${myVote === idx ? "#E63E7A" : "#F3C242"};white-space:normal;height:auto;">
+                  <span>${myVote === idx ? "✅ " : ""}${escapeHtml(c.text)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      if (s.phase === "POINTING") {
+        if (isHotSeat) {
+          const myChoice = turn.myChoice;
+          return `
+            <section class="card mobile-panel" style="text-align:center;">
+              <div class="pill-heading">🔥 唔准傾計！秘密指認</div>
+              <h2 style="margin:14px 0 6px;line-height:1.45;">「${escapeHtml(turn.chosenPrompt?.text || "")}」</h2>
+              ${myChoice ? `
+                <div class="result-banner match" style="margin-top:16px;">
+                  <h2>✅ 你已經鎖定咗！</h2>
+                  <p>你指咗【${escapeHtml(myChoice === "A" ? pA.name : pB.name)}】，等緊拍檔鎖定後喺大螢幕揭曉！</p>
+                </div>
+              ` : `
+                <p style="color:var(--text-muted);font-weight:700;margin:6px 0 0;">撳落去即時鎖定，唔可以反悔㗎！</p>
+                <div class="big-choice-grid">
+                  <button type="button" class="big-choice-btn left-btn" data-mobile-pick="A">
+                    <span style="font-size:2.2rem;">${escapeHtml(pA.avatar)}</span>
+                    <span>👈 ${escapeHtml(pA.name)}</span>
+                    <small>${isSlotA ? "(指自己)" : "(指隊友)"}</small>
+                  </button>
+                  <button type="button" class="big-choice-btn right-btn" data-mobile-pick="B">
+                    <span style="font-size:2.2rem;">${escapeHtml(pB.avatar)}</span>
+                    <span>👉 ${escapeHtml(pB.name)}</span>
+                    <small>${!isSlotA ? "(指自己)" : "(指隊友)"}</small>
+                  </button>
+                </div>
+              `}
+            </section>
+          `;
+        }
+        return `
+          <section class="card mobile-panel" style="text-align:center;">
+            <div class="pill-heading">👀 觀戰中・第 ${team.number} 組作答</div>
+            <h2 style="margin:14px 0 10px;line-height:1.4;">「${escapeHtml(turn.chosenPrompt?.text || "")}」</h2>
+            <p style="font-weight:800;">
+              ${escapeHtml(pA.name)}：${turn.lockedA ? "✅ 已鎖定" : "🤔 諗緊..."}<br/>
+              ${escapeHtml(pB.name)}：${turn.lockedB ? "✅ 已鎖定" : "🤔 諗緊..."}
+            </p>
+            <p style="color:var(--text-muted);font-size:0.92rem;">望住大螢幕等 3-2-1 旋轉機關手揭曉！</p>
+          </section>
+        `;
+      }
+
+      if (s.phase === "REVEAL" && turn.result) {
+        return `
+          <section class="card mobile-panel" style="text-align:center;">
+            <div class="result-banner ${turn.result.matched ? "match" : "mismatch"}" style="margin-top:0;">
+              <h2>${turn.result.matched ? "🎉 異手同指！" : "💥 各指各的！"}</h2>
+              <p>${escapeHtml(pA.name)} 指咗 ${escapeHtml(turn.result.choiceA === "A" ? pA.name : pB.name)}；${escapeHtml(pB.name)} 指咗 ${escapeHtml(turn.result.choiceB === "A" ? pA.name : pB.name)}</p>
+            </div>
+            <p style="margin-top:14px;color:var(--text-muted);font-weight:700;">等待主持撳下一組...</p>
+          </section>
+        `;
+      }
+
+      return "";
+    }
+
+    // ========================================================================
+    // 7. Event Bindings (Cleanly re-bound on each render, zero listener leaks)
+    // ========================================================================
+    function bindLandingEvents() {
+      const btnCreate = document.getElementById("btn-create-online-room");
+      if (btnCreate) {
+        btnCreate.onclick = async () => {
+          playSfx("click");
+          btnCreate.disabled = true;
+          try {
+            const res = await fetch("/api/room/create", { method: "POST" });
+            if (!res.ok) throw new Error("無法建立房間");
+            const data = await res.json();
+            app.mode = "ONLINE_HOST";
+            app.roomCode = data.roomCode;
+            app.hostToken = data.hostToken;
+            saveSession();
+            connectWs();
+            render();
+          } catch (_e) {
+            showToast("⚠️ 無法連接即時伺服器，請改用「單機主持模式」或檢查 Worker 部署");
+            btnCreate.disabled = false;
+          }
+        };
+      }
+
+      const btnJoin = document.getElementById("btn-join-online-room");
+      if (btnJoin) {
+        btnJoin.onclick = () => {
+          playSfx("click");
+          const code = (document.getElementById("inp-join-code")?.value || "").trim().toUpperCase();
+          if (code.length !== GAME_CONFIG.ROOM_CODE_LEN) {
+            showToast("⚠️ 請輸入正確嘅 4 位數房號");
+            return;
+          }
+          app.mode = "ONLINE_PLAYER";
+          app.roomCode = code;
+          app.playerId = "";
+          saveSession();
+          connectWs();
+          render();
+        };
+      }
+
+      const btnLocal = document.getElementById("btn-start-local-mode");
+      if (btnLocal) {
+        btnLocal.onclick = () => {
+          playSfx("click");
+          app.mode = "LOCAL_HOST";
+          app.roomCode = "LOCAL";
+          app.localEngine = new LocalGameEngine();
+          app.hostPrompts = app.localEngine.state.prompts;
+          acquireWakeLock();
+          applyNewState(app.localEngine.getPublicState());
+        };
+      }
+    }
+
+    function bindHostEvents() {
+      const btnQr = document.getElementById("btn-lobby-show-qr");
+      if (btnQr) btnQr.onclick = () => openQrDialog();
+
+      const btnAddOffline = document.getElementById("btn-add-offline-player");
+      const inpOffline = document.getElementById("inp-offline-player");
+      if (btnAddOffline && inpOffline) {
+        const doAdd = () => {
+          const val = inpOffline.value.trim();
+          if (!val) return;
+          const randAv = GAME_CONFIG.AVATARS[Math.floor(Math.random() * GAME_CONFIG.AVATARS.length)];
+          dispatchAction("host_add_offline_player", { name: val, avatar: randAv });
+          inpOffline.value = "";
+          playSfx("click");
+        };
+        btnAddOffline.onclick = doAdd;
+        inpOffline.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); doAdd(); } };
+      }
+
+      document.querySelectorAll("[data-remove-player]").forEach((btn) => {
+        btn.onclick = () => dispatchAction("host_remove_player", { playerId: btn.dataset.removePlayer });
+      });
+
+      document.querySelectorAll("[data-set-mode]").forEach((btn) => {
+        btn.onclick = () => {
+          playSfx("click");
+          dispatchAction("host_update_settings", { settings: { gameMode: btn.dataset.setMode } });
+        };
+      });
+
+      const selRule = document.getElementById("sel-fellowship-rule");
+      if (selRule) selRule.onchange = () => dispatchAction("host_update_settings", { settings: { fellowshipRule: selRule.value } });
+      const selLives = document.getElementById("sel-fellowship-lives");
+      if (selLives) selLives.onchange = () => dispatchAction("host_update_settings", { settings: { fellowshipLives: Number(selLives.value) } });
+      const selRounds = document.getElementById("sel-fellowship-rounds");
+      if (selRounds) selRounds.onchange = () => dispatchAction("host_update_settings", { settings: { totalRounds: Number(selRounds.value) } });
+      const chkHard = document.getElementById("chk-coop-hard");
+      if (chkHard) chkHard.onchange = () => dispatchAction("host_update_settings", { settings: { coopHardMode: chkHard.checked } });
+
+      const btnGen = document.getElementById("btn-generate-teams");
+      if (btnGen) btnGen.onclick = () => { playSfx("click"); dispatchAction("host_generate_teams"); };
+
+      const btnReshuffle = document.getElementById("btn-reshuffle-teams");
+      if (btnReshuffle) btnReshuffle.onclick = () => { playSfx("click"); dispatchAction("host_generate_teams"); };
+
+      const btnStart = document.getElementById("btn-start-match");
+      if (btnStart) btnStart.onclick = () => { playSfx("click"); dispatchAction("host_start_match"); };
+
+      document.querySelectorAll("[data-select-prompt]").forEach((btn) => {
+        btn.onclick = () => { playSfx("click"); dispatchAction("host_select_prompt", { index: Number(btn.dataset.selectPrompt) }); };
+      });
+      document.querySelectorAll("[data-swap-prompt]").forEach((btn) => {
+        btn.onclick = () => { playSfx("click"); dispatchAction("host_swap_prompt", { index: Number(btn.dataset.swapPrompt) }); };
+      });
+
+      document.querySelectorAll("[data-local-pick]").forEach((btn) => {
+        btn.onclick = () => {
+          const [slot, target] = btn.dataset.localPick.split(":");
+          playSfx("lock");
+          dispatchAction("host_force_choice", { slot, target });
+        };
+      });
+
+      const btnNext = document.getElementById("btn-next-turn");
+      if (btnNext) btnNext.onclick = () => { playSfx("click"); dispatchAction("host_next_turn"); };
+
+      const btnAgain = document.getElementById("btn-play-again");
+      if (btnAgain) btnAgain.onclick = () => { playSfx("click"); dispatchAction("host_reset_lobby"); };
+    }
+
+    function bindMobileEvents() {
+      document.querySelectorAll("[data-pick-avatar]").forEach((btn) => {
+        btn.onclick = () => {
+          app.playerAvatar = btn.dataset.pickAvatar;
+          render();
+        };
+      });
+
+      const btnSubmitJoin = document.getElementById("btn-submit-join");
+      if (btnSubmitJoin) {
+        btnSubmitJoin.onclick = () => {
+          const name = (document.getElementById("inp-player-name")?.value || "").trim();
+          if (!name) { showToast("⚠️ 請先輸入你嘅暱稱"); return; }
+          app.playerName = name;
+          saveSession();
+          sendWs({ type: "join", name, avatar: app.playerAvatar });
+        };
+      }
+
+      document.querySelectorAll("[data-vote-prompt]").forEach((btn) => {
+        btn.onclick = () => {
+          playSfx("click");
+          sendWs({ type: "vote_prompt", index: Number(btn.dataset.votePrompt) });
+        };
+      });
+
+      document.querySelectorAll("[data-mobile-pick]").forEach((btn) => {
+        btn.onclick = () => {
+          playSfx("lock");
+          sendWs({ type: "submit_choice", target: btn.dataset.mobilePick });
+        };
+      });
+    }
+
+    // ========================================================================
+    // 8. Modals (QR Code, Settings/Question Bank, Host Control Panel)
+    // ========================================================================
+    function getJoinUrl() {
+      const base = `${location.origin}${location.pathname}`;
+      return app.roomCode && app.roomCode !== "LOCAL" ? `${base}?room=${encodeURIComponent(app.roomCode)}` : location.href;
+    }
+
+    function openQrDialog() {
+      const dlg = document.getElementById("dlg-qr");
+      const box = document.getElementById("qr-container");
+      const url = getJoinUrl();
+      box.innerHTML = "";
+      if (typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "M");
+          qr.addData(url);
+          qr.make();
+          box.innerHTML = qr.createSvgTag({ scalable: true, margin: 2 });
+        } catch (_e) {
+          box.innerHTML = `<div style="padding:18px;font-weight:900;">房號：${escapeHtml(app.roomCode || "LOCAL")}</div>`;
+        }
+      } else {
+        box.innerHTML = `<div style="padding:18px;font-weight:900;">房號：${escapeHtml(app.roomCode || "LOCAL")}</div>`;
+      }
+      document.getElementById("qr-room-label").textContent =
+        app.roomCode && app.roomCode !== "LOCAL" ? `房號 PIN：${app.roomCode}` : "分享遊戲網址";
+      document.getElementById("qr-url-text").textContent = url;
+      dlg.showModal();
+    }
+
+    function openSettingsDialog() {
+      const dlg = document.getElementById("dlg-settings");
+      renderSettingsBody();
+      dlg.showModal();
+    }
+
+    function renderSettingsBody() {
+      const packsEl = document.getElementById("pack-toggles");
+      const enabled = new Set(app.roomState?.settings?.enabledPacks || ["everyday", "fellowship", "wild"]);
+      const allPacks = [...new Set(["everyday", "fellowship", "wild", ...app.hostPrompts.map((p) => p.pack)])];
+
+      packsEl.innerHTML = allPacks.map((pk) => `
+        <label style="display:inline-flex;align-items:center;gap:6px;background:#FFF7FA;border:2px solid #F08CAE;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;">
+          <input type="checkbox" data-toggle-pack="${escapeHtml(pk)}" ${enabled.has(pk) ? "checked" : ""} />
+          ${escapeHtml(GAME_CONFIG.PACK_LABELS[pk] || pk)}
+        </label>
+      `).join("");
+
+      packsEl.querySelectorAll("[data-toggle-pack]").forEach((chk) => {
+        chk.onchange = () => {
+          const checked = [...packsEl.querySelectorAll("[data-toggle-pack]:checked")].map((c) => c.dataset.togglePack);
+          if (!checked.length) {
+            chk.checked = true;
+            showToast("⚠️ 最少要啟用 1 個題庫分類");
+            return;
+          }
+          dispatchAction("host_update_settings", { settings: { enabledPacks: checked } });
+        };
+      });
+
+      document.getElementById("prompt-count-badge").textContent = `共 ${app.hostPrompts.length} 條題目`;
+      const listEl = document.getElementById("prompt-list-editor");
+      listEl.innerHTML = app.hostPrompts.map((p, i) => `
+        <div class="prompt-item-row">
+          <span><strong>[${escapeHtml(GAME_CONFIG.PACK_LABELS[p.pack] || p.pack)}]</strong> ${escapeHtml(p.text)}</span>
+          <button type="button" class="chip-del" data-del-prompt="${i}" aria-label="刪除題目">✕</button>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("[data-del-prompt]").forEach((btn) => {
+        btn.onclick = () => {
+          if (app.hostPrompts.length <= 4) { showToast("⚠️ 最少需要保留 4 條題目"); return; }
+          const next = app.hostPrompts.slice();
+          next.splice(Number(btn.dataset.delPrompt), 1);
+          app.hostPrompts = next;
+          dispatchAction("host_update_prompts", { prompts: next });
+          renderSettingsBody();
+        };
+      });
+    }
+
+    function importPromptsFromJsonText(rawText) {
+      try {
+        const parsed = JSON.parse(rawText);
+        const arr = Array.isArray(parsed) ? parsed : parsed?.prompts;
+        if (!Array.isArray(arr) || arr.length < 4) {
+          showToast("⚠️ JSON 必須包含最少 4 條題目陣列");
+          return;
+        }
+        const seen = new Set();
+        const cleaned = [];
+        for (let idx = 0; idx < arr.length; idx++) {
+          const item = arr[idx];
+          const text = String(typeof item === "string" ? item : item?.text || "").trim().slice(0, 140);
+          if (!text || seen.has(text)) continue;
+          seen.add(text);
+          cleaned.push({
+            id: (typeof item === "object" && item?.id) ? String(item.id) : `imp_${idx + 1}`,
+            pack: (typeof item === "object" && item?.pack) ? String(item.pack) : "custom",
+            text,
+          });
+        }
+        if (cleaned.length < 4) { showToast("⚠️ 有效不重複題目不足 4 條"); return; }
+        if (app.mode === "LANDING" || dispatchAction("host_update_prompts", { prompts: cleaned })) {
+          app.hostPrompts = cleaned;
+          renderSettingsBody();
+          showToast(`✅ 成功匯入 ${cleaned.length} 條不重複題目！`);
+        }
+      } catch (_e) {
+        showToast("⚠️ JSON 格式有誤，請檢查後再試");
+      }
+    }
+
+    function openHostDialog() {
+      const dlg = document.getElementById("dlg-host");
+      renderHostPanelBody();
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function renderHostPanelBody() {
+      const dlg = document.getElementById("dlg-host");
+      const body = document.getElementById("host-panel-body");
+
+      if (app.mode === "ONLINE_PLAYER") {
+        body.innerHTML = `<p style="font-weight:700;">你目前係團友手機端；主持後台只供大螢幕主持使用。</p>`;
+        return;
+      }
+
+      if (!app.roomState) {
+        body.innerHTML = `<p style="font-weight:700;">請先開房間或啟動單機模式，再使用主持後台控制。</p>`;
+        return;
+      }
+
+      const s = app.roomState;
+      const turn = s.turn;
+      const activeTeam = turn ? getTeamById(turn.teamId) : null;
+
+      let forceHtml = "";
+      if (s.phase === "POINTING" && activeTeam) {
+        const pA = getPlayerById(activeTeam.playerAId);
+        const pB = getPlayerById(activeTeam.playerBId);
+        forceHtml = `
+          <div style="background:#FFF8E7;border:2px solid var(--bg-hero);border-radius:16px;padding:12px;margin-bottom:14px;">
+            <h4 style="margin:0 0 8px;">🆘 強制代撳（防手機斷線卡關）</h4>
+            <div class="field-row">
+              <strong>${escapeHtml(pA.name)}：</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-host-force="A:A">指 ${escapeHtml(pA.name)}</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-host-force="A:B">指 ${escapeHtml(pB.name)}</button>
+            </div>
+            <div class="field-row" style="margin-bottom:0;">
+              <strong>${escapeHtml(pB.name)}：</strong>
+              <button type="button" class="btn btn-primary btn-sm" data-host-force="B:A">指 ${escapeHtml(pA.name)}</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-host-force="B:B">指 ${escapeHtml(pB.name)}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const teamRows = s.teams.map((t) => {
+        const pA = getPlayerById(t.playerAId);
+        const pB = getPlayerById(t.playerBId);
+        return `
+          <div class="prompt-item-row" style="flex-wrap:wrap;">
+            <span><strong>第 ${t.number} 組</strong> ${escapeHtml(pA.name)} &amp; ${escapeHtml(pB.name)}（${t.score}分 / ❤️${t.lives}）</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-pill-white btn-sm" data-team-mod="${t.id}:score:+100">+100分</button>
+              <button type="button" class="btn btn-pill-white btn-sm" data-team-mod="${t.id}:lives:+1">+1命</button>
+              <button type="button" class="btn btn-pill-white btn-sm" data-team-mod="${t.id}:alive:${!t.alive}">${t.alive ? "設淘汰" : "復活"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = `
+        ${forceHtml}
+        <div class="field-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-host-skip">⏭️ 跳過本輪</button>
+          <button type="button" class="btn btn-alert btn-sm" id="btn-host-settle">🏁 直接跳去最終結算</button>
+          <button type="button" class="btn btn-pill-white btn-sm" id="btn-host-lobby">🏠 返回大堂</button>
+        </div>
+        <h4 style="margin:12px 0 8px;">📊 手動調整隊伍分數／命數</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${teamRows || `<p style="color:var(--text-muted);">尚未分組</p>`}
+        </div>
+      `;
+
+      body.querySelectorAll("[data-host-force]").forEach((btn) => {
+        btn.onclick = () => {
+          const [slot, target] = btn.dataset.hostForce.split(":");
+          dispatchAction("host_force_choice", { slot, target });
+          dlg.close();
+        };
+      });
+      body.querySelectorAll("[data-team-mod]").forEach((btn) => {
+        btn.onclick = () => {
+          const [teamId, field, rawVal] = btn.dataset.teamMod.split(":");
+          const t = getTeamById(teamId);
+          if (!t) return;
+          const patch = {};
+          if (field === "score") patch.score = t.score + Number(rawVal);
+          if (field === "lives") patch.lives = t.lives + Number(rawVal);
+          if (field === "alive") patch.alive = rawVal === "true";
+          dispatchAction("host_edit_team", { teamId, patch });
+        };
+      });
+
+      const bSkip = document.getElementById("btn-host-skip");
+      if (bSkip) bSkip.onclick = () => { dispatchAction("host_skip_turn"); dlg.close(); };
+      const bSettle = document.getElementById("btn-host-settle");
+      if (bSettle) bSettle.onclick = () => { dispatchAction("host_jump_settlement"); dlg.close(); };
+      const bLobby = document.getElementById("btn-host-lobby");
+      if (bLobby) bLobby.onclick = () => { dispatchAction("host_reset_lobby"); dlg.close(); };
+    }
+
+    // ========================================================================
+    // 9. Global Navbar, Keyboard Shortcuts & Local Shortcuts
+    // ========================================================================
+    function setupGlobalListeners() {
+      document.getElementById("nav-sound-btn").onclick = () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById("nav-sound-btn").textContent = soundEnabled ? "🔊 音效開" : "🔇 靜音";
+        if (soundEnabled) playSfx("click");
+      };
+      document.getElementById("nav-qr-btn").onclick = () => openQrDialog();
+      document.getElementById("nav-rules-btn").onclick = () => document.getElementById("dlg-rules").showModal();
+      document.getElementById("nav-settings-btn").onclick = () => openSettingsDialog();
+      document.getElementById("nav-host-btn").onclick = () => openHostDialog();
+      document.getElementById("nav-reset-btn").onclick = () => {
+        if (app.mode === "LANDING") return;
+        closeWs();
+        clearSession();
+        app.mode = "LANDING";
+        app.roomCode = "";
+        app.hostToken = "";
+        app.playerId = "";
+        app.roomState = null;
+        app.localEngine = null;
+        app.revealedKey = "";
+        render();
+        showToast("🔄 已返回主畫面");
+      };
+
+      // Native dialog backdrop dismiss + close button
+      document.querySelectorAll("dialog.game-dialog").forEach((dlg) => {
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+      });
+      document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+        btn.onclick = () => btn.closest("dialog")?.close();
+      });
+
+      document.getElementById("btn-copy-join-url").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(getJoinUrl());
+          showToast("📋 已複製房間連結！");
+        } catch (_e) {
+          showToast("⚠️ 請手動複製上方網址");
+        }
+      };
+
+      // Settings dialog controls
+      document.getElementById("btn-add-prompt").onclick = () => {
+        const inp = document.getElementById("inp-new-prompt");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        const next = [{ id: "u_" + Date.now(), pack: "custom", text: txt }, ...app.hostPrompts];
+        app.hostPrompts = next;
+        inp.value = "";
+        dispatchAction("host_update_prompts", { prompts: next });
+        renderSettingsBody();
+        showToast("✅ 已加入自訂題目");
+      };
+
+      document.getElementById("btn-export-prompts").onclick = () => {
+        const blob = new Blob([JSON.stringify(app.hostPrompts, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "thats-totally-you-prompts.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+
+      document.getElementById("btn-reset-prompts").onclick = () => {
+        app.hostPrompts = DEFAULT_PROMPTS.map((p) => ({ ...p }));
+        dispatchAction("host_update_prompts", { prompts: app.hostPrompts });
+        renderSettingsBody();
+        showToast("♻️ 已還原預設題庫");
+      };
+
+      // Drag-and-drop JSON import
+      const dz = document.getElementById("prompt-drop-zone");
+      dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => importPromptsFromJsonText(String(reader.result || ""));
+        reader.onerror = () => showToast("⚠️ 讀取 JSON 檔案失敗，請重試");
+        reader.readAsText(file);
+      });
+
+      // Clipboard paste JSON when Settings dialog is open
+      document.addEventListener("paste", (e) => {
+        const dlg = document.getElementById("dlg-settings");
+        if (!dlg?.open) return;
+        if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+        const text = e.clipboardData?.getData("text");
+        if (text && (text.trim().startsWith("[") || text.trim().startsWith("{"))) {
+          importPromptsFromJsonText(text);
+        }
+      });
+
+      // Keyboard shortcuts (strictly suppressed inside inputs/textareas/contentEditable)
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement?.tagName;
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || document.activeElement?.isContentEditable) return;
+        if (document.querySelector("dialog[open]")) return;
+
+        if ((e.code === "Space" || e.code === "ArrowRight") && app.roomState?.phase === "REVEAL" && !app.revealAnimating) {
+          if (app.mode === "ONLINE_HOST" || app.mode === "LOCAL_HOST") {
+            e.preventDefault();
+            dispatchAction("host_next_turn");
+          }
+        }
+
+        // Local blind keyboard controls during POINTING
+        if (app.mode === "LOCAL_HOST" && app.roomState?.phase === "POINTING") {
+          const k = e.key.toLowerCase();
+          if (k === "a") { playSfx("lock"); dispatchAction("host_force_choice", { slot: "A", target: "A" }); }
+          else if (k === "d") { playSfx("lock"); dispatchAction("host_force_choice", { slot: "A", target: "B" }); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); playSfx("lock"); dispatchAction("host_force_choice", { slot: "B", target: "A" }); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); playSfx("lock"); dispatchAction("host_force_choice", { slot: "B", target: "B" }); }
+        }
+      });
+    }
+
+    async function init() {
+      setupGlobalListeners();
+
+      // Detect live Cloudflare Worker backend
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 1800);
+        const res = await fetch("/api/health", { signal: ctrl.signal });
+        clearTimeout(t);
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.ok) app.workerAvailable = true;
+        }
+      } catch (_e) {
+        app.workerAvailable = false;
+      }
+
+      // Check URL ?room=XXXX for instant mobile join
+      const urlRoom = (new URLSearchParams(location.search).get("room") || "").trim().toUpperCase();
+      if (urlRoom.length === GAME_CONFIG.ROOM_CODE_LEN && app.workerAvailable) {
+        const savedRaw = safeStorage.get("tty_session_v1");
+        let saved = null;
+        try { saved = savedRaw ? JSON.parse(savedRaw) : null; } catch (_e) {}
+        app.mode = "ONLINE_PLAYER";
+        app.roomCode = urlRoom;
+        if (saved && saved.roomCode === urlRoom && saved.playerId) {
+          app.playerId = saved.playerId;
+          app.playerName = saved.playerName || "";
+          app.playerAvatar = saved.playerAvatar || "😄";
+        }
+        connectWs();
+        render();
+        return;
+      }
+
+      // Restore previous online session if still valid
+      if (app.workerAvailable) {
+        try {
+          const saved = JSON.parse(safeStorage.get("tty_session_v1") || "null");
+          if (saved && saved.roomCode && (saved.mode === "ONLINE_HOST" || saved.mode === "ONLINE_PLAYER")) {
+            app.mode = saved.mode;
+            app.roomCode = saved.roomCode;
+            app.hostToken = saved.hostToken || "";
+            app.playerId = saved.playerId || "";
+            app.playerName = saved.playerName || "";
+            app.playerAvatar = saved.playerAvatar || "😄";
+            connectWs();
+            render();
+            return;
+          }
+        } catch (_e) {}
+      }
+
+      render();
+    }
+
+    init();
+  </script></body></html>
